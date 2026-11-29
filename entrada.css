@@ -261,3 +261,20 @@ footer {
   transform: translateY(-9px) rotate(0deg) scale(1.02) !important;
   box-shadow: 8px 10px 0 rgba(7, 7, 12, .28) !important;
 }
+
+
+/* O preço dos destaques leva à pizza correspondente no cardápio */
+.home-page #cardapio .preco-link {
+  display: inline-flex;
+  margin-top: 8px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.home-page #cardapio .preco-link strong {
+  margin-top: 0;
+  cursor: pointer;
+}
+.home-page #cardapio .preco-link:focus-visible {
+  outline: 3px solid var(--terracota);
+  outline-offset: 4px;
+}
