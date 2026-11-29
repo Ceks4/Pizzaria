@@ -353,7 +353,7 @@ button.btn-principal:hover,
 }
 
 .home-page .pizza:nth-child(3) {
-  background: #eaffbd;
+  background: #e7f2ff;
   transform: rotate(-1deg);
 }
 
@@ -701,7 +701,7 @@ button.btn-principal:hover,
 .admin-page {
   background-color: var(--purple-dark);
   background-image:
-    radial-gradient(circle, rgba(156, 242, 13, .16) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(184, 220, 255, .16) 1.4px, transparent 1.4px),
     linear-gradient(125deg, transparent 0 62%, rgba(103, 57, 214, .42) 62% 76%, transparent 76%);
   background-size: 14px 14px, 100% 100%;
 }
@@ -929,7 +929,7 @@ table {
 }
 
 .admin-page .resumo-card:nth-child(2n) {
-  background: #eaffbd;
+  background: #e7f2ff;
 }
 
 .admin-page .resumo-card strong {
@@ -1485,7 +1485,7 @@ table {
     color: var(--white);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(156, 242, 13, .3);
+    border-bottom: 1px solid rgba(184, 220, 255, .3);
     box-shadow: none;
     font-size: .76rem;
     text-align: left;
