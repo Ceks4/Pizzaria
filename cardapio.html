@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title> Cardápio - Lospizzanitos</title>
-<link rel="stylesheet" href="cardapio.css?v=8">
+<link rel="stylesheet" href="cardapio.css?v=10">
 <link rel="stylesheet" href="comic.css?v=10">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -561,9 +561,19 @@
     }
   });
 
-  // As fotos do cardápio são definidas neste arquivo para manter a identidade visual consistente.
-
-
+  fetch(`${URL_BACKEND}/api/fotos-produtos`)
+    .then(resposta => {
+      if (!resposta.ok) throw new Error('API de fotos indisponível');
+      return resposta.json();
+    })
+    .then(({ fotos }) => {
+      if (!Array.isArray(fotos)) return;
+      fotos.forEach(foto => {
+        const item = itensDoCardapio.get(foto.slug);
+        if (item) aplicarFoto(item, foto);
+      });
+    })
+    .catch(erro => console.warn('Usando fotos locais de reserva:', erro.message));
 
   let usuario = null;
   try {
