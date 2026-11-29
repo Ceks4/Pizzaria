@@ -733,3 +733,33 @@
   outline-offset: 5px;
   box-shadow: 8px 8px 0 var(--green);
 }
+
+
+/* Destaque visual da pizza escolhida na página inicial */
+.menu-page .item[id] {
+  scroll-margin-top: 140px;
+}
+.menu-page .item.destaque-selecionado {
+  position: relative;
+  z-index: 1;
+  border: 3px solid #1769aa;
+  outline: 4px solid rgba(23, 105, 170, .22);
+  outline-offset: 4px;
+  box-shadow: 8px 8px 0 #102a43;
+  animation: pulso-pizza-selecionada 1s ease-in-out 3;
+}
+@keyframes pulso-pizza-selecionada {
+  0%, 100% {
+    box-shadow: 8px 8px 0 #102a43;
+    outline-color: rgba(23, 105, 170, .22);
+  }
+  50% {
+    box-shadow: 11px 11px 0 #1769aa;
+    outline-color: rgba(23, 105, 170, .55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-page .item.destaque-selecionado {
+    animation: none;
+  }
+}
