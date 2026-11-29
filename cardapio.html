@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title> Cardápio - Lospizzanitos</title>
-<link rel="stylesheet" href="cardapio.css?v=11">
+<link rel="stylesheet" href="cardapio.css?v=12">
 <link rel="stylesheet" href="comic.css?v=14">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -753,6 +753,32 @@
     }
   });
   atualizarCarrinho();
+
+  // Ao chegar por um link com #pizza-..., posiciona a pizza no centro da tela
+  // e destaca o card para o cliente identificar o sabor escolhido.
+  function destacarPizzaSelecionada() {
+    const idPizza = decodeURIComponent(window.location.hash.slice(1));
+    if (!idPizza) return;
+
+    const pizzaSelecionada = document.getElementById(idPizza);
+    if (!pizzaSelecionada || !pizzaSelecionada.classList.contains('item')) return;
+
+    document.querySelectorAll('.item.destaque-selecionado').forEach(pizza => {
+      pizza.classList.remove('destaque-selecionado');
+    });
+
+    pizzaSelecionada.classList.add('destaque-selecionado');
+    requestAnimationFrame(() => {
+      pizzaSelecionada.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  window.addEventListener('load', () => {
+    if (window.location.hash) {
+      window.setTimeout(destacarPizzaSelecionada, 150);
+    }
+  });
+  window.addEventListener('hashchange', destacarPizzaSelecionada);
 </script>
 
 </body>
