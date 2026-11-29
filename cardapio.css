@@ -19,13 +19,13 @@
   min-height: 50px;
   padding: 10px 13px;
   color: #07070c;
-  background: #9cf20d;
+  background: #b8dcff;
   border: 3px solid #07070c;
-  box-shadow: 4px 4px 0 #6739d6;
+  box-shadow: 4px 4px 0 #102a43;
   font-weight: 900;
   text-transform: uppercase;
 }
-.carrinho-flutuante strong { display: grid; width: 28px; height: 28px; place-items: center; color: #fff; background: #f13b3f; border: 2px solid #07070c; border-radius: 50%; }
+.carrinho-flutuante strong { display: grid; width: 28px; height: 28px; place-items: center; color: #fff; background: #1769aa; border: 2px solid #07070c; border-radius: 50%; }
 @media (max-width: 640px) { .carrinho-flutuante { display: flex; } }
   
   * {
@@ -217,8 +217,8 @@
     color: var(--texto-suave);
   }
 
-  .destaque .status-loja { display: inline-flex; width: auto; margin-bottom: 12px; padding: 5px 10px; color: #07070c; background: #9cf20d; border: 2px solid #07070c; box-shadow: 2px 2px 0 #07070c; font-size: 12px; font-weight: 900; letter-spacing: .04em; }
-  .destaque .status-loja.fechado { color: #fff; background: #f13b3f; }
+  .destaque .status-loja { display: inline-flex; width: auto; margin-bottom: 12px; padding: 5px 10px; color: #07070c; background: #b8dcff; border: 2px solid #07070c; box-shadow: 2px 2px 0 #07070c; font-size: 12px; font-weight: 900; letter-spacing: .04em; }
+  .destaque .status-loja.fechado { color: #fff; background: #1769aa; }
   
   .tamanhos {
     list-style: none;
@@ -697,4 +697,28 @@
   padding: 6px 9px;
   font-size: 11px;
   text-transform: uppercase;
+}
+
+
+/* Ajustes finais do tema azul e branco no cardápio */
+.menu-page .carrinho-flutuante {
+  color: #102a43;
+  background: #b8dcff;
+  border-color: #102a43;
+  box-shadow: 4px 4px 0 #1769aa;
+}
+.menu-page .carrinho-flutuante strong {
+  color: #fff;
+  background: #1769aa;
+  border-color: #102a43;
+}
+.menu-page .destaque .status-loja {
+  color: #102a43;
+  background: #b8dcff;
+  border-color: #102a43;
+  box-shadow: 2px 2px 0 #102a43;
+}
+.menu-page .destaque .status-loja.fechado {
+  color: #fff;
+  background: #1769aa;
 }
