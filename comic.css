@@ -537,7 +537,7 @@ button.btn-principal:hover,
 }
 
 .menu-page .item:nth-child(3n) {
-  background: #f0ffd0;
+  background: #e7f2ff;
   transform: rotate(-.5deg);
 }
 
@@ -814,7 +814,7 @@ textarea:focus-visible {
 
 .mensagem.sucesso,
 .status-pix.pago {
-  color: #397400;
+  color: #1769aa;
 }
 
 .resumo-pedido,
@@ -834,7 +834,7 @@ table {
 .pagamento-info,
 .copia-cola {
   color: var(--ink) !important;
-  background: #eefbcf !important;
+  background: #e7f2ff !important;
 }
 
 .resumo-pedido h3,
