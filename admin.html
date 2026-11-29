@@ -18,7 +18,7 @@
     .pedido-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, .65fr); gap: 18px; padding: 20px; color: #07070c; background: #fffef5; border: 3px solid #07070c; box-shadow: 5px 5px 0 #6739d6; }
     .pedido-card[data-status="em_preparacao"] { border-left: 9px solid #ffd21f; }
     .pedido-card[data-status="saiu_para_entrega"] { border-left: 9px solid #28d7e5; }
-    .pedido-card[data-status="concluido"] { border-left: 9px solid #9cf20d; }
+    .pedido-card[data-status="concluido"] { border-left: 9px solid #b8dcff; }
     .pedido-card[data-status="cancelado"] { border-left: 9px solid #f13b3f; }
     .pedido-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; padding-bottom: 13px; border-bottom: 3px solid #07070c; }
     .pedido-numero { margin: 0; font: italic 900 1.35rem/1 Impact, "Arial Black", sans-serif; letter-spacing: .05em; }
@@ -26,7 +26,7 @@
     .pedido-status-badge { display: inline-flex; align-items: center; min-height: 30px; padding: 5px 9px; border: 2px solid #07070c; font-size: .7rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; box-shadow: 2px 2px 0 #07070c; }
     .pedido-status-badge.em_preparacao { background: #ffd21f; }
     .pedido-status-badge.saiu_para_entrega { background: #28d7e5; }
-    .pedido-status-badge.concluido { background: #9cf20d; }
+    .pedido-status-badge.concluido { background: #b8dcff; }
     .pedido-status-badge.cancelado { color: #fff; background: #f13b3f; }
     .pedido-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .pedido-info { min-width: 0; }
@@ -53,7 +53,7 @@
     .badge.teste { background: #fff0b8; color: #744b00; }
     .atualizacao { color: #7a6a60; font-size: .76rem; margin: -8px 0 14px; }
     #painelConteudo[hidden], #loginAdmin[hidden] { display: none; }
-    .relatorio-dia{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;padding:14px;background:#211342;border:3px solid #07070c;color:#fff}.relatorio-dia strong{display:block;margin-top:4px;color:#9cf20d}.botoes-status{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.botoes-status button,.btn-pagamento,.btn-imprimir{min-height:38px;padding:6px;border:2px solid #07070c;background:#fff;font-weight:800;cursor:pointer}.btn-pagamento.pago{background:#9cf20d}.btn-imprimir{background:#ffd21f}.config-entrega{margin:20px 0;padding:16px;background:#f0ebff;border:3px solid #07070c}.config-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.config-entrega textarea{min-height:130px;font-family:monospace}.dias-config{display:flex;flex-wrap:wrap;gap:8px}.dias-config label{display:flex;gap:4px;align-items:center}.dias-config input{width:auto;margin:0}
+    .relatorio-dia{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;padding:14px;background:#211342;border:3px solid #07070c;color:#fff}.relatorio-dia strong{display:block;margin-top:4px;color:#b8dcff}.botoes-status{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.botoes-status button,.btn-pagamento,.btn-imprimir{min-height:38px;padding:6px;border:2px solid #07070c;background:#fff;font-weight:800;cursor:pointer}.btn-pagamento.pago{background:#b8dcff}.btn-imprimir{background:#ffd21f}.config-entrega{margin:20px 0;padding:16px;background:#f0ebff;border:3px solid #07070c}.config-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.config-entrega textarea{min-height:130px;font-family:monospace}.dias-config{display:flex;flex-wrap:wrap;gap:8px}.dias-config label{display:flex;gap:4px;align-items:center}.dias-config input{width:auto;margin:0}
     @media print{body *{visibility:hidden}.pedido-card.imprimindo,.pedido-card.imprimindo *{visibility:visible}.pedido-card.imprimindo{position:absolute;inset:0;width:100%;box-shadow:none}}
     @media (max-width: 900px) { .resumo-grid { grid-template-columns: repeat(2, minmax(130px, 1fr)); } .pedido-card { grid-template-columns: 1fr; } }
     @media (max-width: 600px) {
