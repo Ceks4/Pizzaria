@@ -357,6 +357,10 @@ button.btn-principal:hover,
   transform: rotate(-1deg);
 }
 
+.home-page .pizza:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.01);
+}
+
 .home-page .pizza::after {
   content: "★";
   position: absolute;
