@@ -722,3 +722,14 @@
   color: #fff;
   background: #1769aa;
 }
+
+
+/* Destino dos destaques vindos da página inicial */
+.menu-page .item[id] {
+  scroll-margin-top: 120px;
+}
+.menu-page .item:target {
+  outline: 4px solid var(--purple);
+  outline-offset: 5px;
+  box-shadow: 8px 8px 0 var(--green);
+}
