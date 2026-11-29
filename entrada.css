@@ -252,3 +252,12 @@ footer {
   .contato-grade { grid-template-columns: 1fr; }
   #sobre { padding: 30px; }
 }
+
+/* Hover consistente nos três destaques da seção Escolhas do chefe */
+.home-page #cardapio .cardapio > .pizza {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.home-page #cardapio .cardapio > .pizza:hover {
+  transform: translateY(-9px) rotate(0deg) scale(1.02) !important;
+  box-shadow: 8px 10px 0 rgba(7, 7, 12, .28) !important;
+}
