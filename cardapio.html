@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title> Cardápio - Lospizzanitos</title>
-<link rel="stylesheet" href="cardapio.css?v=6">
+<link rel="stylesheet" href="cardapio.css?v=8">
 <link rel="stylesheet" href="comic.css?v=10">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -452,33 +452,33 @@
   }).catch(() => { document.getElementById('statusLoja').textContent = 'CONSULTE O HORÁRIO'; });
 
   const fotosPadrao = {
-    'mussarela': 'https://images.pexels.com/photos/30948829/pexels-photo-30948829.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'calabresa': 'https://images.pexels.com/photos/31587831/pexels-photo-31587831.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'portuguesa': 'https://images.pexels.com/photos/30301974/pexels-photo-30301974.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'frango-com-catupiry': 'https://images.pexels.com/photos/6068717/pexels-photo-6068717.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'quatro-queijos': 'https://images.pexels.com/photos/31587843/pexels-photo-31587843.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'marguerita': 'https://images.pexels.com/photos/12557605/pexels-photo-12557605.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'napolitana': 'https://images.pexels.com/photos/15491639/pexels-photo-15491639.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'toscana': 'https://images.pexels.com/photos/31587851/pexels-photo-31587851.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'bacon': 'https://images.pexels.com/photos/29829308/pexels-photo-29829308.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'milho-com-bacon': 'https://images.pexels.com/photos/36365578/pexels-photo-36365578.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'atum': 'https://images.pexels.com/photos/7780261/pexels-photo-7780261.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'vegetariana': 'https://images.pexels.com/photos/5175556/pexels-photo-5175556.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'pepperoni': 'https://images.pexels.com/photos/5903315/pexels-photo-5903315.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'costela-com-barbecue': 'https://images.pexels.com/photos/9353414/pexels-photo-9353414.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'camarao-ao-catupiry': 'https://images.pexels.com/photos/31587842/pexels-photo-31587842.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'parma-com-rucula': 'https://images.pexels.com/photos/37417637/pexels-photo-37417637.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'carne-seca-com-abobora': 'https://images.pexels.com/photos/31450871/pexels-photo-31450871.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'lombo-com-cheddar': 'https://images.pexels.com/photos/9394678/pexels-photo-9394678.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'chocolate-com-morango': 'https://images.pexels.com/photos/17637080/pexels-photo-17637080.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'brigadeiro': 'https://imagensincriveis.com.br/blog/uploads/2026/04/29-500000110-em-3-ingredientes-brigadeiro-que-vende-sozinho-1.jpg',
-    'banana-com-canela': 'https://studiogourmet.com.br/imagens/port_banana_canela.jpg',
-    'prestigio': 'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/coconut_bliss.jpg',
-    'refrigerante-2l': 'https://images.unsplash.com/photo-1624552184280-9e9631bbeee9?auto=format&fit=crop&w=1200&q=80',
-    'refrigerante-lata': 'https://images.pexels.com/photos/24860317/pexels-photo-24860317.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'suco-natural': 'https://tb-static.uber.com/prod/image-proc/processed_images/d843d867251cbfa8083cd8aaf2b9c4e4/70aa2a4db7f990373ca9c376323e3dea.jpeg',
-    'agua-mineral': 'https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'cerveja-long-neck': 'https://assets.arcadina.com/1012/3000/botella-etiqueta-clara-con-copa2-2_20241118143935673b51a70092d.thumb-460x0.jpg'
+    'mussarela': 'assets/menu/pizza-mussarela.jpg',
+    'calabresa': 'assets/menu/pizza-calabresa.jpg',
+    'portuguesa': 'assets/menu/pizza-portuguesa.jpg',
+    'frango-com-catupiry': 'assets/menu/pizza-frango-com-catupiry.jpg',
+    'quatro-queijos': 'assets/menu/pizza-quatro-queijos.jpg',
+    'marguerita': 'assets/menu/pizza-marguerita.jpg',
+    'napolitana': 'assets/menu/pizza-napolitana.jpg',
+    'toscana': 'assets/menu/pizza-toscana.jpg',
+    'bacon': 'assets/menu/pizza-bacon.jpg',
+    'milho-com-bacon': 'assets/menu/pizza-milho-com-bacon.jpg',
+    'atum': 'assets/menu/pizza-atum.jpg',
+    'vegetariana': 'assets/menu/pizza-vegetariana.jpg',
+    'pepperoni': 'assets/menu/pizza-pepperoni.jpg',
+    'costela-com-barbecue': 'assets/menu/pizza-costela-com-barbecue.jpg',
+    'camarao-ao-catupiry': 'assets/menu/pizza-camarao-ao-catupiry.jpg',
+    'parma-com-rucula': 'assets/menu/pizza-parma-com-rucula.jpg',
+    'carne-seca-com-abobora': 'assets/menu/pizza-carne-seca-com-abobora.jpg',
+    'lombo-com-cheddar': 'assets/menu/pizza-lombo-com-cheddar.jpg',
+    'chocolate-com-morango': 'assets/menu/pizza-chocolate-morango.jpg',
+    'brigadeiro': 'assets/menu/pizza-brigadeiro.jpg',
+    'banana-com-canela': 'assets/menu/pizza-banana-canela.jpg',
+    'prestigio': 'assets/menu/pizza-prestigio.jpg',
+    'refrigerante-2l': 'assets/menu/bebida-refrigerante-2l.jpg',
+    'refrigerante-lata': 'assets/menu/bebida-refrigerante-lata.jpg',
+    'suco-natural': 'assets/menu/bebida-suco-natural.jpg',
+    'agua-mineral': 'assets/menu/bebida-agua-mineral.jpg',
+    'cerveja-long-neck': 'assets/menu/bebida-cerveja-long-neck.jpg'
   };
 
   // Links externos podem bloquear o carregamento sem aviso. Se isso acontecer,
