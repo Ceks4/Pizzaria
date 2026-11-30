@@ -1775,16 +1775,14 @@ html.tema-anterior .menu-page .menu-links.menu-aberto a:hover { background: #9be
 
 /* O próprio ícone da marca alterna entre as paletas */
 .logo-theme-toggle {
+  position: relative;
+  z-index: 35;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  position: relative;
-  z-index: 35;
-  display: inline-grid;
   pointer-events: auto;
   appearance: none;
   -webkit-appearance: none;
-  place-items: center;
   flex: 0 0 auto;
   width: auto;
   height: auto;
@@ -1805,10 +1803,5 @@ html.tema-anterior .menu-page .menu-links.menu-aberto a:hover { background: #9be
   transform: scale(1.06);
 }
 .logo-theme-toggle .marca-logo { display: block; pointer-events: none; flex: 0 0 auto; }
-.logo-theme-toggle strong {
-  color: var(--white);
-  font: inherit;
-  text-shadow: inherit;
-}
 .logo-theme-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; border-radius: 12px; }
 html.tema-anterior .logo-theme-toggle:focus-visible { outline-color: #9be564; }
