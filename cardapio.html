@@ -677,7 +677,6 @@
     const ehPizza = !item.closest('#bebidas');
     const preco = precoOriginal;
     let seletorTamanho = null;
-    let freteEspecialCheckbox = null;
 
     if (ehPizza) {
       const campoTamanho = document.createElement('div');
@@ -703,20 +702,7 @@
       const dicaPreco = document.createElement('small');
       dicaPreco.className = 'dica-tamanho';
       dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
-      const freteEspecialWrap = document.createElement('details');
-      freteEspecialWrap.className = 'opcoes-promocionais';
-      const freteEspecialResumo = document.createElement('summary');
-      freteEspecialResumo.textContent = 'Opções promocionais';
-      const freteEspecialLabel = document.createElement('label');
-      freteEspecialLabel.className = 'opcao-preco-especial';
-      freteEspecialCheckbox = document.createElement('input');
-      freteEspecialCheckbox.type = 'checkbox';
-      freteEspecialCheckbox.className = 'checkbox-preco-especial';
-      const freteEspecialTexto = document.createElement('span');
-      freteEspecialTexto.textContent = 'Frete também por R$ 0,01';
-      freteEspecialLabel.append(freteEspecialCheckbox, freteEspecialTexto);
-      freteEspecialWrap.append(freteEspecialResumo, freteEspecialLabel);
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, freteEspecialWrap);
+      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco);
       const destinoTamanho = item.querySelector('.item-conteudo') || item;
       destinoTamanho.appendChild(campoTamanho);
 
@@ -743,7 +729,7 @@
       const precoEspecialSelecionado = ehPizza && opcaoTamanho?.dataset.especial === 'true';
       const precoFinal = precoEspecialSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
-      const freteEspecialSelecionado = ehPizza && freteEspecialCheckbox?.checked === true;
+      const freteEspecialSelecionado = precoEspecialSelecionado;
       const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${precoEspecialSelecionado ? 'especial' : 'normal'}-${freteEspecialSelecionado ? 'frete01' : 'freteNormal'}` : `produto-${indice}`;
       const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
       if (produto) {
