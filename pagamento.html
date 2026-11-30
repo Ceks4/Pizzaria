@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <title>Pagamento — LosPizzanitos</title>
   <link rel="stylesheet" href="auth.css?v=3">
   <style>
@@ -11,10 +11,10 @@
     .valor-total { margin: 4px 0 24px; color: #6739d6; font: 900 clamp(2rem, 8vw, 3rem)/1 "Arial Black", Arial, sans-serif; text-align: left; }
     .metodos-pagamento { display: grid; gap: 12px; }
     .metodo-pagamento { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 13px; width: 100%; min-height: 76px; padding: 12px 14px; color: #07070c; background: #fffef5; border: 3px solid #07070c; box-shadow: 4px 4px 0 #6739d6; cursor: pointer; text-align: left; transition: transform .16s ease, box-shadow .16s ease; }
-    .metodo-pagamento:hover, .metodo-pagamento:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #9cf20d; }
+    .metodo-pagamento:hover, .metodo-pagamento:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #b8dcff; }
     .metodo-pagamento:disabled { cursor: wait; opacity: .6; transform: none; }
     .metodo-icone { display: grid; width: 46px; height: 46px; place-items: center; color: #fff; background: #6739d6; border: 3px solid #07070c; font-size: .68rem; font-weight: 900; }
-    .metodo-icone.pix { color: #07070c; background: #9cf20d; }
+    .metodo-icone.pix { color: #07070c; background: #b8dcff; }
     .metodo-icone.dinheiro { color: #07070c; background: #ffd21f; }
     .metodo-icone svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .metodo-texto { display: grid; gap: 3px; }
@@ -26,7 +26,7 @@
     #qrcodeImg { display: block; width: min(230px, 100%); height: auto; aspect-ratio: 1; margin: 0 auto 16px; background: #fff; border: 3px solid #07070c; }
     .copia-cola { margin-bottom: 12px; padding: 11px; overflow-wrap: anywhere; color: #332d40; background: #f0ebff; border: 2px solid #07070c; font-size: .72rem; text-align: left; }
     .btn-copiar, .btn-confirmar-entrega, .btn-voltar-metodos { min-height: 44px; padding: 9px 13px; border: 3px solid #07070c; font-weight: 900; cursor: pointer; }
-    .btn-copiar, .btn-confirmar-entrega { width: 100%; color: #07070c; background: #9cf20d; box-shadow: 3px 3px 0 #07070c; }
+    .btn-copiar, .btn-confirmar-entrega { width: 100%; color: #07070c; background: #b8dcff; box-shadow: 3px 3px 0 #07070c; }
     .btn-voltar-metodos { margin-top: 12px; color: #07070c; background: #ffd21f; box-shadow: 3px 3px 0 #07070c; }
     .status-pix { margin-top: 13px; color: #565064; font-size: .85rem; font-weight: 800; text-align: center; }
     .status-pix.pago { color: #397400; }
@@ -36,10 +36,10 @@
     .campo-troco small { display: block; margin-top: 6px; color: #625d6b; font-size: .74rem; }
     @media (max-width: 430px) { .metodo-pagamento { grid-template-columns: 42px 1fr; gap: 10px; padding: 10px; } .metodo-icone { width: 40px; height: 40px; } .metodo-seta { display: none; } .metodo-titulo { font-size: .78rem; } }
   </style>
-  <link rel="stylesheet" href="comic.css?v=9">
+  <link rel="stylesheet" href="comic.css?v=13">
 </head>
 <body class="payment-page">
-  <header class="topo"><div class="marca"><img class="marca-logo" src="favicon.svg" alt="" aria-hidden="true"><div><h1>LOSPIZZANITOS</h1><p>Pizzaria sabor caseiro · forno a lenha</p></div></div><nav><a class="btn-voltar-pagina" href="finalizar.html">&#8592; VOLTAR</a><a href="cardapio.html">CARDÁPIO</a></nav></header>
+  <header class="topo"><div class="marca"><img class="marca-logo" src="favicon.svg?v=2" alt="" aria-hidden="true"><div><h1>LOSPIZZANITOS</h1><p>Pizzaria sabor caseiro · forno a lenha</p></div></div><nav><a class="btn-voltar-pagina" href="finalizar.html">&#8592; VOLTAR</a><a href="cardapio.html">CARDÁPIO</a></nav></header>
   <main><div class="card">
     <h2>PAGAMENTO</h2><p class="subtitulo">Como você prefere pagar?</p><div class="valor-total" id="valorTotal">R$ 0,00</div>
     <div id="areaInicial" class="metodos-pagamento">
@@ -63,18 +63,10 @@
     try { endereco = JSON.parse(localStorage.getItem('enderecoEntrega') || '{}'); } catch (_erro) {}
     try { entrega = JSON.parse(localStorage.getItem('entregaCalculada') || '{}'); } catch (_erro) {}
     if (!token) window.location.href = 'login.html';
-    const temValorTeste = carrinho.some(item => item.teste_valor === true);
+    
     const total = Number((carrinho.reduce((soma, item) => soma + Number(item.preco) * Number(item.quantidade), 0) + Number(entrega.taxa || 0)).toFixed(2));
     document.getElementById('valorTotal').textContent = formatarPreco(total);
     const areaInicial = document.getElementById('areaInicial'), areaQrCode = document.getElementById('areaQrCode'), areaDinheiro = document.getElementById('areaDinheiro'), areaCartao = document.getElementById('areaCartao'), mensagem = document.getElementById('mensagem'), statusPix = document.getElementById('statusPix');
-    if (temValorTeste) {
-      document.getElementById('btnCartaoEntrega').hidden = true;
-      document.getElementById('btnDinheiro').hidden = true;
-      const avisoTeste = document.createElement('p');
-      avisoTeste.className = 'nota-entrega';
-      avisoTeste.textContent = 'Valor de demonstração: o Pix será gerado e cobrado de verdade. O pedido ficará identificado como teste.';
-      areaInicial.appendChild(avisoTeste);
-    }
     let chaveIdempotencia = sessionStorage.getItem('chavePedidoAtual'); if (!chaveIdempotencia) { chaveIdempotencia = crypto.randomUUID(); sessionStorage.setItem('chavePedidoAtual', chaveIdempotencia); }
 
     async function lerResposta(resposta) { const tipo = resposta.headers.get('content-type') || ''; if (!tipo.includes('application/json')) throw new Error('O servidor não respondeu corretamente. Tente novamente.'); return resposta.json(); }
