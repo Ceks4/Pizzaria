@@ -7,6 +7,12 @@
 <title>Entrar — LosPizzanitos</title>
 <link rel="stylesheet" href="auth.css?v=3">
 <link rel="stylesheet" href="comic.css?v=9">
+<style>
+    .opcoes-admin { display: grid; gap: 14px; }
+    .opcoes-admin button { width: 100%; min-height: 54px; }
+    .opcoes-admin .btn-modo-teste { color: #171027; background: #9be564; border: 2px solid #171027; }
+    .opcoes-admin .btn-modo-teste:hover { background: #83d64a; }
+  </style>
 </head>
 <body class="auth-page">
  
@@ -55,10 +61,33 @@
   const btn = document.getElementById('btnEntrar');
   const API = 'https://pizzaria-asml.onrender.com';
 
+  function mostrarOpcoesAdmin() {
+    const card = document.querySelector('main .card');
+    card.innerHTML = `
+      <h2>ACESSO ADMINISTRATIVO</h2>
+      <p class="subtitulo">Escolha como deseja entrar.</p>
+      <div class="opcoes-admin">
+        <button type="button" class="btn-principal" id="entrarPainel">PAINEL ADMINISTRATIVO</button>
+        <button type="button" class="btn-principal btn-modo-teste" id="entrarModoTeste">MODO TESTE · PIZZAS R$ 0,01</button>
+      </div>
+      <p class="rodape-card">O modo teste é apenas uma simulação visual e não envia pedidos nem cobra pagamentos.</p>
+    `;
+    document.getElementById('entrarPainel').addEventListener('click', () => {
+      sessionStorage.removeItem('modoTesteAdmin');
+      window.location.href = 'admin.html';
+    });
+    document.getElementById('entrarModoTeste').addEventListener('click', () => {
+      sessionStorage.setItem('modoTesteAdmin', '1');
+      localStorage.removeItem('carrinhoPizzaria');
+      sessionStorage.removeItem('carrinhoPizzaria');
+      window.location.href = 'cardapio.html?modoTeste=1';
+    });
+  }
+
   try {
     const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
-    if (usuarioSalvo && usuarioSalvo.papel === 'admin' && localStorage.getItem('tokenAdmin')) {
-      window.location.href = 'admin.html';
+    if (localStorage.getItem('tokenAdmin') && usuarioSalvo?.papel === 'admin') {
+      mostrarOpcoesAdmin();
     } else if (usuarioSalvo && usuarioSalvo.email && localStorage.getItem('tokenSessao')) {
       window.location.href = 'cardapio.html';
     }
@@ -116,7 +145,7 @@
           localStorage.setItem('tokenAdmin', dadosAdmin.token);
           mensagem.textContent = 'Acesso administrativo liberado!';
           mensagem.className = 'mensagem sucesso';
-          window.location.href = 'admin.html';
+          mostrarOpcoesAdmin();
           return;
         }
 
@@ -139,7 +168,7 @@
         localStorage.setItem('tokenAdmin', dadosAdmin.token);
         mensagem.textContent = 'Acesso administrativo liberado!';
         mensagem.className = 'mensagem sucesso';
-        window.location.href = 'admin.html';
+        mostrarOpcoesAdmin();
         return;
       }
 
