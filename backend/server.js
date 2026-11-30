@@ -494,20 +494,11 @@ async function geocodificarCep(cepInformado, bairroInformado) {
     if (!locais.length && bairro) {
       const urlBairro = new URL('https://nominatim.openstreetmap.org/search');
       urlBairro.searchParams.set('format', 'jsonv2');
-      urlBairro.searchParams.set('country', 'Brasil');
-      urlBairro.searchParams.set('city', 'São Paulo');
-      urlBairro.searchParams.set('state', 'São Paulo');
-      urlBairro.searchParams.set('street', bairro);
+      urlBairro.searchParams.set('format', 'jsonv2');
+      urlBairro.searchParams.set('countrycodes', 'br');
+      urlBairro.searchParams.set('q', `${bairro}, São Paulo, SP, Brasil`);
       urlBairro.searchParams.set('limit', '1');
       locais = await buscar(urlBairro);
-      if (!locais.length) {
-        urlBairro.search = '';
-        urlBairro.searchParams.set('format', 'jsonv2');
-        urlBairro.searchParams.set('countrycodes', 'br');
-        urlBairro.searchParams.set('q', `${bairro}, São Paulo, SP, Brasil`);
-        urlBairro.searchParams.set('limit', '1');
-        locais = await buscar(urlBairro);
-      }
     }
   } catch (_erro) {
     throw new Error('Não foi possível calcular a distância agora. Tente novamente.');
