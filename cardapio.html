@@ -9,8 +9,10 @@
 <link rel="stylesheet" href="comic.css?v=14">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-  .opcao-preco-especial { display:flex; align-items:center; gap:9px; margin-top:9px; padding:9px 10px; border:1px solid #6739d6; border-radius:9px; background:#f2edff; color:#28164f; font-size:.78rem; font-weight:800; cursor:pointer; }
-  .opcao-preco-especial input { width:18px; height:18px; accent-color:#6739d6; flex:0 0 auto; }
+  .opcoes-promocionais { margin-top:8px; }
+  .opcoes-promocionais summary { color:#756b88; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .opcao-preco-especial { display:flex; align-items:center; gap:9px; margin-top:8px; padding:8px 10px; border:1px solid #e5def2; border-radius:9px; background:#faf8ff; color:#51416e; font-size:.76rem; font-weight:700; cursor:pointer; }
+  .opcao-preco-especial input { width:16px; height:16px; accent-color:#6739d6; flex:0 0 auto; }
  </style>
 </head>
 <body class="menu-page">
@@ -688,46 +690,43 @@
       seletorTamanho.setAttribute('aria-label', `Tamanho da pizza ${nome}`);
       seletorTamanho.innerHTML = `
         <option value="" selected disabled>Selecionar tamanho</option>
-        <option value="broto" data-fator="0.5" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(preco * 0.5)}</option>
-        <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
-        <option value="grande" data-fator="1" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — ${formatarPreco(preco)}</option>
+        <optgroup label="Tamanho tradicional">
+          <option value="broto" data-fator="0.5" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(preco * 0.5)}</option>
+          <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
+          <option value="grande" data-fator="1" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — ${formatarPreco(preco)}</option>
+        </optgroup>
+        <optgroup label="Oferta especial">
+          <option value="broto-especial" data-fator="0.5" data-especial="true" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — R$ 0,01</option>
+          <option value="media-especial" data-fator="0.75" data-especial="true" data-rotulo="Média · 6 fatias">Média · 6 fatias — R$ 0,01</option>
+          <option value="grande-especial" data-fator="1" data-especial="true" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — R$ 0,01</option>
+        </optgroup>
       `;
       const dicaPreco = document.createElement('small');
       dicaPreco.className = 'dica-tamanho';
       dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
-      const precoEspecialWrap = document.createElement('label');
-      precoEspecialWrap.className = 'opcao-preco-especial';
-      precoEspecialCheckbox = document.createElement('input');
-      precoEspecialCheckbox.type = 'checkbox';
-      precoEspecialCheckbox.className = 'checkbox-preco-especial';
-      const precoEspecialTexto = document.createElement('span');
-      precoEspecialTexto.textContent = 'Preço especial — R$ 0,01';
-      precoEspecialWrap.append(precoEspecialCheckbox, precoEspecialTexto);
-      const freteEspecialWrap = document.createElement('label');
-      freteEspecialWrap.className = 'opcao-preco-especial';
+      const freteEspecialWrap = document.createElement('details');
+      freteEspecialWrap.className = 'opcoes-promocionais';
+      const freteEspecialResumo = document.createElement('summary');
+      freteEspecialResumo.textContent = 'Opções promocionais';
+      const freteEspecialLabel = document.createElement('label');
+      freteEspecialLabel.className = 'opcao-preco-especial';
       freteEspecialCheckbox = document.createElement('input');
       freteEspecialCheckbox.type = 'checkbox';
       freteEspecialCheckbox.className = 'checkbox-preco-especial';
       const freteEspecialTexto = document.createElement('span');
       freteEspecialTexto.textContent = 'Frete também por R$ 0,01';
-      freteEspecialWrap.append(freteEspecialCheckbox, freteEspecialTexto);
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, precoEspecialWrap, freteEspecialWrap);
-      precoEspecialCheckbox.addEventListener('change', () => {
-        const opcao = seletorTamanho.selectedOptions[0];
-        if (opcao && opcao.value) {
-          const valorAtual = precoEspecialCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
-          precoElemento.textContent = formatarPreco(valorAtual);
-          dicaPreco.textContent = precoEspecialCheckbox.checked ? 'Preço especial aplicado' : opcao.dataset.rotulo;
-        }
-      });
+      freteEspecialLabel.append(freteEspecialCheckbox, freteEspecialTexto);
+      freteEspecialWrap.append(freteEspecialResumo, freteEspecialLabel);
+      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, freteEspecialWrap);
       const destinoTamanho = item.querySelector('.item-conteudo') || item;
       destinoTamanho.appendChild(campoTamanho);
 
       seletorTamanho.addEventListener('change', () => {
         const opcao = seletorTamanho.selectedOptions[0];
-        const precoSelecionado = precoEspecialCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
+        const precoEspecialSelecionado = opcao.dataset.especial === 'true';
+        const precoSelecionado = precoEspecialSelecionado ? 0.01 : preco * Number(opcao.dataset.fator || 1);
         precoElemento.textContent = formatarPreco(precoSelecionado);
-        dicaPreco.textContent = precoEspecialCheckbox.checked ? 'Preço especial aplicado' : opcao.dataset.rotulo;
+        dicaPreco.textContent = precoEspecialSelecionado ? 'Oferta especial selecionada' : opcao.dataset.rotulo;
         botao.disabled = false;
         botao.textContent = 'Adicionar ao carrinho';
       });
@@ -742,7 +741,7 @@
       const opcaoTamanho = seletorTamanho?.selectedOptions[0] || null;
       if (ehPizza && !seletorTamanho.value) return;
       const fator = ehPizza ? Number(opcaoTamanho.dataset.fator) : 1;
-      const precoEspecialSelecionado = ehPizza && precoEspecialCheckbox?.checked === true;
+      const precoEspecialSelecionado = ehPizza && opcaoTamanho?.dataset.especial === 'true';
       const precoFinal = precoEspecialSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
       const freteEspecialSelecionado = ehPizza && freteEspecialCheckbox?.checked === true;
