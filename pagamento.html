@@ -107,7 +107,30 @@
       catch (erro) { statusPix.textContent = `O pagamento foi aprovado, mas não consegui registrar o pedido: ${erro.message || 'erro de conexão'}. Clique para tentar novamente.`; statusPix.className = 'status-pix'; let tentar = document.getElementById('btnTentarRegistro'); if (!tentar) { tentar = document.createElement('button'); tentar.id = 'btnTentarRegistro'; tentar.type = 'button'; tentar.className = 'btn-confirmar-entrega'; tentar.textContent = 'TENTAR REGISTRAR PEDIDO NOVAMENTE'; statusPix.insertAdjacentElement('afterend', tentar); } tentar.onclick = registrarPedidoPix; }
     }
     async function checarStatus() { if (!pagamentoId) return; try { const resposta = await fetch(`${URL_BACKEND}/api/pagamento-status/${pagamentoId}`, { headers: { Authorization: `Bearer ${token}` } }); const dados = await lerResposta(resposta); if (dados.status === 'approved') { clearInterval(intervaloChecagem); await registrarPedidoPix(); } else if (dados.status === 'rejected') { clearInterval(intervaloChecagem); statusPix.textContent = 'O pagamento foi recusado. Escolha outra opção.'; } } catch (_erro) { statusPix.textContent = 'Não consegui consultar o pagamento agora. Continuarei tentando...'; } }
+    async function recuperarPagamentoAprovado() {
+      if (!token) return;
+      try {
+        if (!pagamentoId) {
+          const resposta = await fetch(`${URL_BACKEND}/api/pagamento-pendente`, { headers: { Authorization: `Bearer ${token}` } });
+          const dados = await lerResposta(resposta);
+          if (!dados.id) return;
+          pagamentoId = String(dados.id);
+          sessionStorage.setItem('pagamentoIdAtual', pagamentoId);
+        }
+        mostrarArea(areaQrCode);
+        document.getElementById('qrcodeImg').style.display = 'none';
+        document.getElementById('copiaCola').style.display = 'none';
+        document.getElementById('btnCopiar').style.display = 'none';
+        document.querySelector('#areaQrCode .area-titulo').textContent = 'Pagamento localizado';
+        statusPix.textContent = 'Verificando o pagamento para concluir seu pedido...';
+        await checarStatus();
+        if (pagamentoId) intervaloChecagem = setInterval(checarStatus, 5000);
+      } catch (_erro) {
+        statusPix.textContent = 'Não consegui recuperar o pagamento agora. Atualize a página em alguns instantes; não faça outro Pix.';
+      }
+    }
     document.getElementById('btnCopiar').addEventListener('click', async () => { await navigator.clipboard.writeText(document.getElementById('copiaCola').textContent); const botao = document.getElementById('btnCopiar'); botao.textContent = 'COPIADO!'; setTimeout(() => { botao.textContent = 'COPIAR CÓDIGO PIX'; }, 1500); });
+    recuperarPagamentoAprovado();
   </script>
 </body>
 </html>
