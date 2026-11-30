@@ -86,7 +86,7 @@
 
   try {
     const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
-    if (localStorage.getItem('tokenAdmin') && usuarioSalvo?.papel === 'admin') {
+    if (localStorage.getItem('tokenAdmin') && localStorage.getItem('acessoAdminAtivo') === '1') {
       mostrarOpcoesAdmin();
     } else if (usuarioSalvo && usuarioSalvo.email && localStorage.getItem('tokenSessao')) {
       window.location.href = 'cardapio.html';
@@ -143,6 +143,8 @@
           const dadosAdmin = await respostaJson(respostaAdmin);
           if (!respostaAdmin.ok) throw new Error(dadosAdmin.erro || 'Não foi possível liberar o painel administrativo.');
           localStorage.setItem('tokenAdmin', dadosAdmin.token);
+        localStorage.setItem('acessoAdminAtivo', '1');
+          localStorage.setItem('acessoAdminAtivo', '1');
           mensagem.textContent = 'Acesso administrativo liberado!';
           mensagem.className = 'mensagem sucesso';
           mostrarOpcoesAdmin();
