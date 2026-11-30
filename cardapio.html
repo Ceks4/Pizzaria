@@ -647,8 +647,8 @@
     quantidadeCarrinho.textContent = quantidade;
     document.getElementById('quantidadeCarrinhoFlutuante').textContent = quantidade;
     totalCarrinho.textContent = formatarPreco(total);
-    finalizarCompra.disabled = carrinho.length === 0 || modoTesteAdmin;
-    finalizarCompra.textContent = modoTesteAdmin ? 'Compra desativada no teste' : 'Finalizar compra';
+    finalizarCompra.disabled = carrinho.length === 0;
+    finalizarCompra.textContent = 'Finalizar compra';
 
     if (carrinho.length === 0) {
       itensCarrinho.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
@@ -675,6 +675,7 @@
     const ehPizza = !item.closest('#bebidas');
     const preco = precoOriginal;
     let seletorTamanho = null;
+    let testeCheckbox = null;
 
     if (ehPizza) {
       const campoTamanho = document.createElement('div');
@@ -695,7 +696,7 @@
       dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
       const testeWrap = document.createElement('label');
       testeWrap.className = 'opcao-valor-teste';
-      const testeCheckbox = document.createElement('input');
+      testeCheckbox = document.createElement('input');
       testeCheckbox.type = 'checkbox';
       testeCheckbox.className = 'checkbox-valor-teste';
       const testeTexto = document.createElement('span');
@@ -732,9 +733,10 @@
       const opcaoTamanho = seletorTamanho?.selectedOptions[0] || null;
       if (ehPizza && !seletorTamanho.value) return;
       const fator = ehPizza ? Number(opcaoTamanho.dataset.fator) : 1;
+      const testeValorSelecionado = ehPizza && testeCheckbox?.checked === true;
       const precoFinal = testeValorSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
-      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}` : `produto-${indice}`;
+      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${testeValorSelecionado ? 'teste' : 'normal'}` : `produto-${indice}`;
       const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
       if (produto) {
         produto.quantidade += 1;
@@ -769,10 +771,6 @@
   document.getElementById('fecharCarrinho').addEventListener('click', () => alternarCarrinho(false));
   overlayCarrinho.addEventListener('click', () => alternarCarrinho(false));
   finalizarCompra.addEventListener('click', () => {
-    if (modoTesteAdmin) {
-      alert('Modo teste: o carrinho e os valores são apenas uma simulação. Nenhum pedido será enviado.');
-      return;
-    }
     if (carrinho.length > 0) {
       salvarCarrinho();
       window.location.href = 'finalizar.html';
