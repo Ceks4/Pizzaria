@@ -3,16 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <title> Cardápio - Lospizzanitos</title>
 <link rel="stylesheet" href="cardapio.css?v=12">
 <link rel="stylesheet" href="comic.css?v=17">
-<script>
-    (() => {
-      const temaSalvo = localStorage.getItem('lospizzanitos-tema');
-      if (temaSalvo === 'anterior') document.documentElement.classList.add('tema-anterior');
-    })();
-  </script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="menu-page">
@@ -20,7 +14,7 @@
 <header class="topo">
   <div class="container topo-conteudo">
     <div class="marca">
-      <button class="logo-theme-toggle" type="button" aria-label="Alternar esquema de cores" title="Clique para trocar as cores"><img class="marca-logo" src="favicon.svg" alt="" aria-hidden="true"></button>
+      <img class="marca-logo" src="favicon.svg?v=3" alt="Los Pizzanitos">
       <div>
         <h1>Lospizzanitos</h1>
         <p>Pizzaria sabor caseiro &middot; forno a lenha</p>
