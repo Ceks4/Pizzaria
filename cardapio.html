@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="comic.css?v=17">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-  .opcao-valor-teste { display:flex; align-items:center; gap:9px; margin-top:9px; padding:9px 10px; border:2px dashed #6739d6; border-radius:9px; background:#f2edff; color:#28164f; font-size:.78rem; font-weight:800; cursor:pointer; }
-  .opcao-valor-teste input { width:18px; height:18px; accent-color:#6739d6; flex:0 0 auto; }
+  .opcao-preco-especial { display:flex; align-items:center; gap:9px; margin-top:9px; padding:9px 10px; border:1px solid #6739d6; border-radius:9px; background:#f2edff; color:#28164f; font-size:.78rem; font-weight:800; cursor:pointer; }
+  .opcao-preco-especial input { width:18px; height:18px; accent-color:#6739d6; flex:0 0 auto; }
  </style>
 </head>
 <body class="menu-page">
@@ -675,7 +675,7 @@
     const ehPizza = !item.closest('#bebidas');
     const preco = precoOriginal;
     let seletorTamanho = null;
-    let testeCheckbox = null;
+    let precoEspecialCheckbox = null;
 
     if (ehPizza) {
       const campoTamanho = document.createElement('div');
@@ -694,21 +694,21 @@
       const dicaPreco = document.createElement('small');
       dicaPreco.className = 'dica-tamanho';
       dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
-      const testeWrap = document.createElement('label');
-      testeWrap.className = 'opcao-valor-teste';
-      testeCheckbox = document.createElement('input');
-      testeCheckbox.type = 'checkbox';
-      testeCheckbox.className = 'checkbox-valor-teste';
-      const testeTexto = document.createElement('span');
-      testeTexto.textContent = 'Teste de pagamento via Pix — R$ 0,01';
-      testeWrap.append(testeCheckbox, testeTexto);
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, testeWrap);
-      testeCheckbox.addEventListener('change', () => {
+      const precoEspecialWrap = document.createElement('label');
+      precoEspecialWrap.className = 'opcao-valor-teste';
+      precoEspecialCheckbox = document.createElement('input');
+      precoEspecialCheckbox.type = 'checkbox';
+      precoEspecialCheckbox.className = 'checkbox-preco-especial';
+      const precoEspecialTexto = document.createElement('span');
+      precoEspecialTexto.textContent = 'Preço especial — R$ 0,01';
+      precoEspecialWrap.append(precoEspecialCheckbox, precoEspecialTexto);
+      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, precoEspecialWrap);
+      precoEspecialCheckbox.addEventListener('change', () => {
         const opcao = seletorTamanho.selectedOptions[0];
         if (opcao && opcao.value) {
-          const valorAtual = testeCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
+          const valorAtual = precoEspecialCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
           precoElemento.textContent = formatarPreco(valorAtual);
-          dicaPreco.textContent = testeCheckbox.checked ? 'Valor de demonstração para pagamento Pix' : opcao.dataset.rotulo;
+          dicaPreco.textContent = precoEspecialCheckbox.checked ? 'Preço especial aplicado' : opcao.dataset.rotulo;
         }
       });
       const destinoTamanho = item.querySelector('.item-conteudo') || item;
@@ -716,9 +716,9 @@
 
       seletorTamanho.addEventListener('change', () => {
         const opcao = seletorTamanho.selectedOptions[0];
-        const precoSelecionado = testeCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
+        const precoSelecionado = precoEspecialCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
         precoElemento.textContent = formatarPreco(precoSelecionado);
-        dicaPreco.textContent = testeCheckbox.checked ? 'Valor de demonstração para pagamento Pix' : opcao.dataset.rotulo;
+        dicaPreco.textContent = precoEspecialCheckbox.checked ? 'Preço especial aplicado' : opcao.dataset.rotulo;
         botao.disabled = false;
         botao.textContent = 'Adicionar ao carrinho';
       });
@@ -733,15 +733,15 @@
       const opcaoTamanho = seletorTamanho?.selectedOptions[0] || null;
       if (ehPizza && !seletorTamanho.value) return;
       const fator = ehPizza ? Number(opcaoTamanho.dataset.fator) : 1;
-      const testeValorSelecionado = ehPizza && testeCheckbox?.checked === true;
-      const precoFinal = testeValorSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
+      const precoEspecialSelecionado = ehPizza && precoEspecialCheckbox?.checked === true;
+      const precoFinal = precoEspecialSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
-      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${testeValorSelecionado ? 'teste' : 'normal'}` : `produto-${indice}`;
+      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${precoEspecialSelecionado ? 'especial' : 'normal'}` : `produto-${indice}`;
       const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
       if (produto) {
         produto.quantidade += 1;
       } else {
-        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho, teste_valor: testeValorSelecionado });
+        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho, preco_especial: precoEspecialSelecionado });
       }
       salvarCarrinho();
       atualizarCarrinho();
