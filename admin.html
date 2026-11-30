@@ -281,10 +281,7 @@
         data.className = 'pedido-data';
         data.dateTime = pedido.criado_em;
         data.textContent = new Date(pedido.criado_em).toLocaleString('pt-BR');
-        const badge = document.createElement('span');
-        badge.className = `badge${pedido.teste ? ' teste' : ''}`;
-        badge.textContent = pedido.teste ? 'TESTE' : 'REAL';
-        identificacao.append(numero, data, badge);
+        identificacao.append(numero, data);
         const statusBadge = document.createElement('span');
         statusBadge.className = `pedido-status-badge ${pedido.status}`;
         statusBadge.textContent = nomesStatus[pedido.status] || pedido.status;
@@ -400,8 +397,8 @@
     document.getElementById('filtroPagamento').addEventListener('change', renderizarPedidos);
     document.getElementById('btnAtualizar').addEventListener('click', () => { carregarResumo(); carregarPedidos(); });
     document.getElementById('btnExportar').addEventListener('click', () => {
-      const linhas = [['Pedido', 'Tipo', 'Cliente', 'Email', 'Total', 'Pagamento', 'Troco para', 'Status', 'Data']];
-      pedidos.forEach(pedido => linhas.push([pedido.id, pedido.teste ? 'Teste' : 'Real', pedido.cliente_nome || '', pedido.cliente_email || '', pedido.total, nomesPagamento[pedido.forma_pagamento] || 'Não informado', pedido.troco_para || '', pedido.status, new Date(pedido.criado_em).toLocaleString('pt-BR')]));
+      const linhas = [['Pedido', 'Cliente', 'Email', 'Total', 'Pagamento', 'Troco para', 'Status', 'Data']];
+      pedidos.forEach(pedido => linhas.push([pedido.id, pedido.cliente_nome || '', pedido.cliente_email || '', pedido.total, nomesPagamento[pedido.forma_pagamento] || 'Não informado', pedido.troco_para || '', pedido.status, new Date(pedido.criado_em).toLocaleString('pt-BR')]));
       const csv = linhas.map(linha => linha.map(valor => `"${String(valor).replace(/"/g, '""')}"`).join(';')).join('\n');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
