@@ -1,14 +1,14 @@
 /* Los Pizzanitos — universo visual de quadrinhos de ação */
 :root {
-  --ink: #07070c;
+  --ink: #171027;
   --paper: #f7f3df;
   --white: #fffef5;
-  --muted: #b6b4c5;
+  --muted: #565064;
   --purple: #6739d6;
   --purple-dark: #25164f;
-  --green: #b8dcff;
-  --green-dark: #1769aa;
-  --red: #f13b3f;
+  --green: #9be564;
+  --green-dark: #278b45;
+  --red: #e83d55;
   --yellow: #ffd21f;
   --cyan: #28d7e5;
   --comic-shadow: 8px 8px 0 var(--ink);
@@ -1596,212 +1596,16 @@ table {
 }
 
 
-/* Tema azul e branco — atualização visual */
-:root {
-  --ink: #102a43;
-  --paper: #f4f8ff;
-  --white: #ffffff;
-  --muted: #52677d;
-  --purple: #1769aa;
-  --purple-dark: #0b2d4d;
-  --green: #b8dcff;
-  --green-dark: #1769aa;
-  --red: #1769aa;
-  --yellow: #dceeff;
-  --cyan: #69b7f0;
-  --comic-shadow: 8px 8px 0 var(--ink);
-  --comic-shadow-small: 4px 4px 0 var(--ink);
-}
-body {
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image: radial-gradient(circle, rgba(16,42,67,.09) 1.2px, transparent 1.2px),
-    linear-gradient(135deg, rgba(23,105,170,.07), transparent 48%);
-}
-header, header.topo, .topo {
-  color: var(--white);
-  background: linear-gradient(115deg, #0b2d4d 0 58%, #14558a 58% 72%, #1769aa 72%);
-  border-bottom-color: var(--ink);
-  box-shadow: 0 7px 0 #b8dcff;
-}
-.marca strong, .marca h1, .topo .marca h1 { text-shadow: 3px 3px 0 #1769aa, -1px -1px 0 var(--ink); }
-nav a:hover, .menu a:hover { color: var(--ink); background: #b8dcff; border-color: var(--ink); box-shadow: 3px 3px 0 #dceeff; }
-.home-page .hero-selo, .home-page .hero-acoes .btn-principal,
-.btn-cadastro, .botao-carrinho { color: var(--ink) !important; background: #b8dcff !important; }
-.home-page .hero { border-bottom-color: var(--ink); }
-.home-page .pizza:nth-child(2), .menu-page .item:nth-child(3n + 2),
-.menu-page .ajuda-bloco:nth-child(2), .admin-page tbody tr:nth-child(even) { background: #e7f2ff; }
-.home-page .pizza:nth-child(3), .admin-page .resumo-card:nth-child(2n) { background: #f2f8ff; }
-.home-page .pizza strong, .menu-page .preco, .badge, .badge-teste {
-  color: var(--ink) !important; background: #dceeff !important; border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.home-page #sobre, .menu-page .destaque { color: var(--white); background: #1769aa; }
-.home-page #sobre h2, .home-page #sobre p, .menu-page .destaque h2, .menu-page .destaque p { color: var(--white); }
-.home-page #sobre::after { background: #b8dcff; }
-.home-page footer, .rodape { color: var(--white); background: #0b2d4d; border-top-color: #1769aa; }
-.menu-page .tamanhos li, .menu-page .tamanhos li:nth-child(2), .menu-page .tamanhos li:nth-child(3) {
-  color: var(--ink); background: #dceeff; border-color: var(--ink);
-}
-.menu-page .linha { background: repeating-linear-gradient(90deg, #1769aa 0 26px, #b8dcff 26px 38px, #102a43 38px 44px); }
-.menu-page .item, .menu-page .ajuda-bloco { background: #fff; border-color: var(--ink); }
-.menu-page .item:nth-child(3n) { background: #f2f8ff; }
-.menu-page .preco { background: #dceeff; box-shadow: 3px 3px 0 var(--ink); }
-.menu-page .campo-tamanho label, .menu-page summary::after, .menu-page .ajuda-bloco h4 { color: #1769aa; }
-.menu-page .etiqueta, .menu-page .formulario button { color: #fff; background: #1769aa; }
-.auth-page, .checkout-page, .payment-page, .status-page, .admin-page {
-  background-color: #0b2d4d;
-  background-image: radial-gradient(circle, rgba(184,220,255,.18) 1.4px, transparent 1.4px),
-    linear-gradient(125deg, transparent 0 62%, rgba(23,105,170,.35) 62% 76%, transparent 76%);
-}
-.auth-page main::before, .checkout-page main::before, .payment-page main::before,
-.status-page main::before, .admin-page main::before { background: #b8dcff; border-color: var(--ink); }
-.card { color: var(--ink); background: #fff; border-color: var(--ink); box-shadow: 12px 12px 0 #b8dcff; }
-.card::before { background: #dceeff; border-color: var(--ink); }
-.card .subtitulo, .rodape-card, .rodape-card a { color: #52677d; }
-input, select, textarea, .status-select { color: var(--ink); background: #f4f8ff; border-color: var(--ink); box-shadow: 3px 3px 0 #c8def2; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: #1769aa; box-shadow: 4px 4px 0 #b8dcff; }
-.rodape-card a { color: #fff; background: #1769aa; }
-.mensagem.erro { color: #174c78; }
-.mensagem.sucesso, .status-pix.pago { color: #1769aa; }
-.resumo-pedido, .pagamento-info, .copia-cola { color: var(--ink) !important; background: #eaf4ff !important; }
-.resumo-pedido h3, .resumo-total, .valor-total, .pedido-status h3, .status-atual,
-.admin-page .resumo-card strong { color: #1769aa !important; }
-.metodo-pagamento, .admin-page .resumo-card { color: var(--ink) !important; background: #fff !important; }
-.metodo-pagamento:hover, .metodo-pagamento:focus-visible { background: #e7f2ff !important; }
-.metodo-icone { color: #fff; background: #1769aa !important; }
-.metodo-icone.pix { color: var(--ink); background: #b8dcff !important; }
-.btn-voltar-metodos, .btn-cancelar { color: var(--ink) !important; background: #dceeff !important; }
-.etapa { color: #52677d !important; background: #f4f8ff; }
-.etapa.ativa { color: var(--ink) !important; background: #b8dcff; }
-.admin-page th { color: #fff; background: #0b2d4d; border-bottom-color: #b8dcff; }
-.admin-page td { color: var(--ink); border-color: #c8def2; }
-.carrinho-painel { background: #f4f8ff; border-left-color: var(--ink); box-shadow: -9px 0 0 #1769aa; }
-.carrinho-cabecalho { border-bottom-color: var(--ink); }
-.carrinho-cabecalho h2 { color: var(--ink); text-shadow: 3px 3px 0 #b8dcff; }
-.carrinho-overlay { background: rgba(11,45,77,.72); }
 
 
-/* Alternância de paleta — versão roxa e verde */
-html.tema-anterior {
-  --ink: #171027;
-  --paper: #f7f3df;
-  --white: #fffef5;
-  --muted: #565064;
-  --purple: #6739d6;
-  --purple-dark: #25164f;
-  --green: #9be564;
-  --green-dark: #278b45;
-  --red: #e83d55;
-  --yellow: #ffd21f;
-  --cyan: #28d7e5;
-  --comic-shadow: 8px 8px 0 var(--ink);
-  --comic-shadow-small: 4px 4px 0 var(--ink);
-}
-html.tema-anterior body {
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image: radial-gradient(circle, rgba(23,16,39,.12) 1.2px, transparent 1.2px),
-    linear-gradient(135deg, rgba(103,57,214,.09), transparent 48%);
-}
-html.tema-anterior header,
-html.tema-anterior header.topo,
-html.tema-anterior .topo {
-  background: linear-gradient(115deg, #171027 0 58%, #25164f 58% 72%, #6739d6 72%);
-  box-shadow: 0 7px 0 #9be564;
-}
-html.tema-anterior .home-page .hero-selo,
-html.tema-anterior .home-page .hero-acoes .btn-principal,
-html.tema-anterior .btn-cadastro,
-html.tema-anterior .botao-carrinho {
-  color: #171027 !important;
-  background: #9be564 !important;
-}
-html.tema-anterior .home-page #sobre,
-html.tema-anterior .menu-page .destaque { background: #6739d6; }
-html.tema-anterior .home-page footer,
-html.tema-anterior .rodape { background: #25164f; border-top-color: #6739d6; }
-html.tema-anterior .home-page .pizza:nth-child(2),
-html.tema-anterior .menu-page .item:nth-child(3n + 2),
-html.tema-anterior .menu-page .ajuda-bloco:nth-child(2),
-html.tema-anterior .admin-page tbody tr:nth-child(even) { background: #eee7ff; }
-html.tema-anterior .home-page .pizza:nth-child(3),
-html.tema-anterior .admin-page .resumo-card:nth-child(2n) { background: #f5f0ff; }
-html.tema-anterior .home-page .pizza strong,
-html.tema-anterior .menu-page .preco,
-html.tema-anterior .badge,
-html.tema-anterior .badge-teste {
-  background: #d9ffc2 !important;
-}
-html.tema-anterior .menu-page .tamanhos li,
-html.tema-anterior .menu-page .tamanhos li:nth-child(2),
-html.tema-anterior .menu-page .tamanhos li:nth-child(3) {
-  background: #d9ffc2;
-}
-html.tema-anterior .menu-page .linha {
-  background: repeating-linear-gradient(90deg, #6739d6 0 26px, #9be564 26px 38px, #171027 38px 44px);
-}
-html.tema-anterior .auth-page,
-html.tema-anterior .checkout-page,
-html.tema-anterior .payment-page,
-html.tema-anterior .status-page,
-html.tema-anterior .admin-page {
-  background-color: #25164f;
-  background-image: radial-gradient(circle, rgba(155,229,100,.18) 1.4px, transparent 1.4px),
-    linear-gradient(125deg, transparent 0 62%, rgba(103,57,214,.35) 62% 76%, transparent 76%);
-}
-html.tema-anterior .card { box-shadow: 12px 12px 0 #9be564; }
-html.tema-anterior .resumo-pedido,
-html.tema-anterior .pagamento-info,
-html.tema-anterior .copia-cola { background: #eee7ff !important; }
-html.tema-anterior .metodo-icone { background: #6739d6 !important; }
-html.tema-anterior .metodo-icone.pix,
-html.tema-anterior .etapa.ativa { background: #9be564 !important; }
-html.tema-anterior .menu-toggle,
-html.tema-anterior .alternar-tema {
-  color: #171027;
-  background: #9be564;
-  border-color: #171027;
-  box-shadow: 3px 3px 0 #6739d6;
-}
-html.tema-anterior .home-page .menu-links.menu-aberto,
-html.tema-anterior .menu-page .menu-links.menu-aberto { background: #25164f; }
-html.tema-anterior .home-page .menu-links.menu-aberto a:hover,
-html.tema-anterior .menu-page .menu-links.menu-aberto a:hover { background: #9be564; color: #171027; }
-@media (max-width: 900px) {
-  .alternar-tema { min-height: 38px; margin: 0; padding: 7px 9px; font-size: .68rem; }
-}
-
-
-/* O próprio ícone da marca alterna entre as paletas */
-.logo-theme-toggle {
-  position: relative;
-  z-index: 35;
+/* Marca fixa na paleta roxa e verde */
+.logo-marca {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  pointer-events: auto;
-  appearance: none;
-  -webkit-appearance: none;
+  min-width: 0;
+}
+.logo-marca .marca-logo {
+  display: block;
   flex: 0 0 auto;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  cursor: pointer;
-  line-height: 0;
 }
-.logo-theme-toggle:hover,
-.logo-theme-toggle:focus-visible {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  transform: scale(1.06);
-}
-.logo-theme-toggle .marca-logo { display: block; pointer-events: none; flex: 0 0 auto; }
-.logo-theme-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; border-radius: 12px; }
-html.tema-anterior .logo-theme-toggle:focus-visible { outline-color: #9be564; }
