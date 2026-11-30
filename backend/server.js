@@ -815,6 +815,34 @@ app.get('/api/pagamento-status/:id', autenticarUsuario, limitePedido, async (req
   }
 });
 
+app.get('/api/pagamento-pendente', autenticarUsuario, async (req, res) => {
+  try {
+    const pendentes = await pool.query(
+      `SELECT pp.pagamento_id, pp.total
+       FROM pagamentos_pendentes pp
+       LEFT JOIN pedidos p ON p.pagamento_id = pp.pagamento_id
+       WHERE pp.usuario_id = $1 AND p.id IS NULL
+       ORDER BY pp.criado_em DESC
+       LIMIT 10`,
+      [req.usuario.id]
+    );
+    for (const pendente of pendentes.rows) {
+      try {
+        const pagamento = await new Payment(client).get({ id: pendente.pagamento_id });
+        if (pagamento.status === 'approved' && Math.abs(Number(pagamento.transaction_amount) - Number(pendente.total)) <= 0.009) {
+          return res.json({ id: pendente.pagamento_id, total: Number(pendente.total) });
+        }
+      } catch (erroPagamento) {
+        console.error('Erro ao recuperar pagamento pendente:', erroPagamento.message);
+      }
+    }
+    return res.json({ id: null });
+  } catch (erro) {
+    console.error('Erro ao procurar pagamento aprovado sem pedido:', erro);
+    return res.status(500).json({ erro: 'Não foi possível recuperar o pagamento.' });
+  }
+});
+
 app.post('/api/pedidos', autenticarUsuario, limitePedido, async (req, res) => {
   const forma = req.body?.forma_pagamento;
   if (!['pix', 'cartao_entrega', 'dinheiro'].includes(forma)) return res.status(400).json({ erro: 'Forma de pagamento inválida.' });
