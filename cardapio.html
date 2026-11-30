@@ -693,10 +693,10 @@
           <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
           <option value="grande" data-fator="1" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — ${formatarPreco(preco)}</option>
         </optgroup>
-        <optgroup label="Oferta especial · pizza + frete por R$ 0,01">
-          <option value="broto-especial" data-fator="0.5" data-especial="true" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — R$ 0,01 + frete R$ 0,01</option>
-          <option value="media-especial" data-fator="0.75" data-especial="true" data-rotulo="Média · 6 fatias">Média · 6 fatias — R$ 0,01 + frete R$ 0,01</option>
-          <option value="grande-especial" data-fator="1" data-especial="true" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — R$ 0,01 + frete R$ 0,01</option>
+        <optgroup label="PROMOÇÃO: PIZZA + FRETE">
+          <option value="broto-especial" data-fator="0.5" data-especial="true" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — R$ 0,01 (frete R$ 0,01)</option>
+          <option value="media-especial" data-fator="0.75" data-especial="true" data-rotulo="Média · 6 fatias">Média · 6 fatias — R$ 0,01 (frete R$ 0,01)</option>
+          <option value="grande-especial" data-fator="1" data-especial="true" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — R$ 0,01 (frete R$ 0,01)</option>
         </optgroup>
       `;
       const dicaPreco = document.createElement('small');
@@ -711,7 +711,7 @@
         const precoEspecialSelecionado = opcao.dataset.especial === 'true';
         const precoSelecionado = precoEspecialSelecionado ? 0.01 : preco * Number(opcao.dataset.fator || 1);
         precoElemento.textContent = formatarPreco(precoSelecionado);
-        dicaPreco.textContent = precoEspecialSelecionado ? 'Oferta especial selecionada' : opcao.dataset.rotulo;
+        dicaPreco.textContent = precoEspecialSelecionado ? 'Promoção: pizza R$ 0,01 + frete R$ 0,01' : opcao.dataset.rotulo;
         botao.disabled = false;
         botao.textContent = 'Adicionar ao carrinho';
       });
