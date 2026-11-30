@@ -32,8 +32,8 @@
  
     <form id="formLogin">
       <div>
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" required>
+        <label for="email">E-mail ou usuário</label>
+        <input type="text" id="email" name="email" autocomplete="username" placeholder="Seu e-mail ou usuário admin" required>
       </div>
  
       <div>
@@ -53,53 +53,99 @@
   const form = document.getElementById('formLogin');
   const mensagem = document.getElementById('mensagem');
   const btn = document.getElementById('btnEntrar');
+  const API = 'https://pizzaria-asml.onrender.com';
 
   try {
     const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
-    if (usuarioSalvo && usuarioSalvo.email && localStorage.getItem('tokenSessao')) {
+    if (usuarioSalvo && usuarioSalvo.papel === 'admin' && localStorage.getItem('tokenAdmin')) {
+      window.location.href = 'admin.html';
+    } else if (usuarioSalvo && usuarioSalvo.email && localStorage.getItem('tokenSessao')) {
       window.location.href = 'cardapio.html';
     }
   } catch (erro) {
     localStorage.removeItem('usuarioLogado');
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function respostaJson(resposta) {
+    const tipo = resposta.headers.get('content-type') || '';
+    if (!tipo.includes('application/json')) throw new Error('O servidor retornou uma resposta inválida.');
+    return resposta.json();
+  }
+
+  form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
     mensagem.textContent = '';
     mensagem.className = 'mensagem';
     btn.disabled = true;
     btn.textContent = 'ENTRANDO...';
- 
-    try {
-      const resposta = await fetch('https://pizzaria-asml.onrender.com/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: document.getElementById('email').value,
-          senha: document.getElementById('senha').value
-        })
-      });
- 
-      const dados = await resposta.json();
- 
-      if (dados.sucesso) {
-        const usuario = dados.usuario || {
-          nome: dados.nome,
-          email: document.getElementById('email').value,
-          papel: dados.papel
-        };
 
+    const identificador = document.getElementById('email').value.trim();
+    const senha = document.getElementById('senha').value;
+
+    try {
+      let respostaUsuario = null;
+      let dadosUsuario = null;
+      try {
+        respostaUsuario = await fetch(`${API}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: identificador, senha })
+        });
+        dadosUsuario = await respostaJson(respostaUsuario);
+      } catch (_erro) {
+        // Se não for uma conta de cliente, tenta a autenticação administrativa.
+      }
+
+      if (respostaUsuario && respostaUsuario.ok && dadosUsuario?.sucesso) {
+        const usuario = dadosUsuario.usuario || {
+          nome: dadosUsuario.nome,
+          email: identificador,
+          papel: dadosUsuario.papel
+        };
         localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
-        localStorage.setItem('tokenSessao', dados.token);
+        localStorage.setItem('tokenSessao', dadosUsuario.token);
+
+        if (usuario.papel === 'admin') {
+          const respostaAdmin = await fetch(`${API}/api/admin/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario: identificador, senha })
+          });
+          const dadosAdmin = await respostaJson(respostaAdmin);
+          if (!respostaAdmin.ok) throw new Error(dadosAdmin.erro || 'Não foi possível liberar o painel administrativo.');
+          localStorage.setItem('tokenAdmin', dadosAdmin.token);
+          mensagem.textContent = 'Acesso administrativo liberado!';
+          mensagem.className = 'mensagem sucesso';
+          window.location.href = 'admin.html';
+          return;
+        }
+
+        localStorage.removeItem('tokenAdmin');
         mensagem.textContent = 'Login feito com sucesso!';
         mensagem.className = 'mensagem sucesso';
-        setTimeout(() => window.location.href = 'cardapio.html', 800);
-      } else {
-        mensagem.textContent = dados.erro || 'E-mail ou senha incorretos.';
-        mensagem.className = 'mensagem erro';
+        window.location.href = 'cardapio.html';
+        return;
       }
+
+      const respostaAdmin = await fetch(`${API}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario: identificador, senha })
+      });
+      const dadosAdmin = await respostaJson(respostaAdmin);
+      if (respostaAdmin.ok && dadosAdmin.token) {
+        localStorage.removeItem('usuarioLogado');
+        localStorage.removeItem('tokenSessao');
+        localStorage.setItem('tokenAdmin', dadosAdmin.token);
+        mensagem.textContent = 'Acesso administrativo liberado!';
+        mensagem.className = 'mensagem sucesso';
+        window.location.href = 'admin.html';
+        return;
+      }
+
+      throw new Error(dadosUsuario?.erro || dadosAdmin?.erro || 'E-mail, usuário ou senha incorretos.');
     } catch (erro) {
-      mensagem.textContent = 'Não foi possível conectar ao servidor.';
+      mensagem.textContent = erro.message || 'Não foi possível conectar ao servidor.';
       mensagem.className = 'mensagem erro';
     } finally {
       btn.disabled = false;
