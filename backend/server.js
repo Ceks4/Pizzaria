@@ -450,6 +450,38 @@ function minutosHorario(valor) {
 }
 
 const cacheGeocodificacao = new Map();
+// O Nominatim público exige intervalo entre consultas. A fila evita bloqueios 429.
+let filaConsultasNominatim = Promise.resolve();
+let ultimaConsultaNominatim = 0;
+
+async function consultarNominatim(url) {
+  const consulta = filaConsultasNominatim.then(async () => {
+    const intervalo = 1100 - (Date.now() - ultimaConsultaNominatim);
+    if (intervalo > 0) await new Promise(resolve => setTimeout(resolve, intervalo));
+
+    let resposta;
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      ultimaConsultaNominatim = Date.now();
+      resposta = await fetch(url, {
+        headers: {
+          'User-Agent': 'LosPizzanitos/1.0 (https://ceks4.github.io/Pizzaria/)',
+          'Accept-Language': 'pt-BR'
+        },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (resposta.ok) return resposta.json();
+      if (resposta.status !== 429 && resposta.status < 500) break;
+      const retryAfter = Number(resposta.headers.get('retry-after'));
+      const espera = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 10000)
+        : 1800 * (tentativa + 1);
+      await new Promise(resolve => setTimeout(resolve, espera));
+    }
+    throw new Error(`Nominatim HTTP ${resposta?.status || 'indisponível'}`);
+  });
+  filaConsultasNominatim = consulta.catch(() => {});
+  return consulta;
+}
 
 function distanciaEmKm(origem, destino) {
   const rad = graus => graus * Math.PI / 180;
@@ -471,15 +503,7 @@ async function geocodificarCep(cepInformado, bairroInformado) {
   const emCache = cacheGeocodificacao.get(chaveCache);
   if (emCache && emCache.expiraEm > Date.now()) return emCache.coordenadas;
 
-  const cabecalhos = {
-    'User-Agent': 'LosPizzanitos/1.0 (https://ceks4.github.io/Pizzaria/)',
-    'Accept-Language': 'pt-BR'
-  };
-  const buscar = async (url) => {
-    const resposta = await fetch(url, { headers: cabecalhos, signal: AbortSignal.timeout(7000) });
-    if (!resposta.ok) throw new Error('geocodificacao_indisponivel');
-    return resposta.json();
-  };
+  const buscar = consultarNominatim;
 
   let locais = [];
   try {
@@ -493,7 +517,6 @@ async function geocodificarCep(cepInformado, bairroInformado) {
     // Fallback: muitos CEPs brasileiros não estão indexados no Nominatim.
     if (!locais.length && bairro) {
       const urlBairro = new URL('https://nominatim.openstreetmap.org/search');
-      urlBairro.searchParams.set('format', 'jsonv2');
       urlBairro.searchParams.set('format', 'jsonv2');
       urlBairro.searchParams.set('countrycodes', 'br');
       urlBairro.searchParams.set('q', `${bairro}, São Paulo, SP, Brasil`);
