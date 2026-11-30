@@ -55,69 +55,6 @@
   const btn = document.getElementById('btnEntrar');
   const API = 'https://pizzaria-asml.onrender.com';
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Entrar — LosPizzanitos</title>
-<link rel="stylesheet" href="auth.css?v=3">
-<link rel="stylesheet" href="comic.css?v=9">
-<style>
-    .opcoes-admin { display: grid; gap: 14px; }
-    .opcoes-admin button { width: 100%; min-height: 54px; }
-    .opcoes-admin .btn-modo-teste { color: #171027; background: #9be564; border: 2px solid #171027; }
-    .opcoes-admin .btn-modo-teste:hover { background: #83d64a; }
-  </style>
-</head>
-<body class="auth-page">
- 
-<header class="topo">
-  <div class="marca">
-    <img class="marca-logo" src="favicon.svg" alt="" aria-hidden="true">
-    <div>
-      <h1>LOSPIZZANITOS</h1>
-      <p>Pizzaria sabor caseiro · forno a lenha</p>
-    </div>
-  </div>
-  <nav>
-    <a class="btn-voltar-pagina" href="entrada.html">&#8592; VOLTAR</a>
-    <a href="cardapio.html">CARDÁPIO</a>
-    <a href="cadastro.html">CRIAR CONTA</a>
-  </nav>
-</header>
- 
-<main>
-  <div class="card">
-    <h2>ENTRAR</h2>
-    <p class="subtitulo">Acesse sua conta para pedir sua pizza</p>
- 
-    <form id="formLogin">
-      <div>
-        <label for="email">E-mail ou usuário</label>
-        <input type="text" id="email" name="email" autocomplete="username" placeholder="Seu e-mail ou usuário admin" required>
-      </div>
- 
-      <div>
-        <label for="senha">Senha</label>
-        <input type="password" id="senha" name="senha" placeholder="Insira sua senha" autocomplete="current-password" required>
-      </div>
- 
-      <button type="submit" class="btn-principal" id="btnEntrar">ENTRAR</button>
-      <p class="mensagem" id="mensagem"></p>
-    </form>
- 
-    <p class="rodape-card">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
-  </div>
-</main>
- 
-<script>
-  const form = document.getElementById('formLogin');
-  const mensagem = document.getElementById('mensagem');
-  const btn = document.getElementById('btnEntrar');
-  const API = 'https://pizzaria-asml.onrender.com';
-
 
 
   async function respostaJson(resposta) {
