@@ -7,6 +7,63 @@
 <title>Entrar — LosPizzanitos</title>
 <link rel="stylesheet" href="auth.css?v=3">
 <link rel="stylesheet" href="comic.css?v=13">
+</head>
+<body class="auth-page">
+ 
+<header class="topo">
+  <div class="marca">
+    <img class="marca-logo" src="favicon.svg?v=2" alt="" aria-hidden="true">
+    <div>
+      <h1>LOSPIZZANITOS</h1>
+      <p>Pizzaria sabor caseiro · forno a lenha</p>
+    </div>
+  </div>
+  <nav>
+    <a class="btn-voltar-pagina" href="entrada.html">&#8592; VOLTAR</a>
+    <a href="cardapio.html">CARDÁPIO</a>
+    <a href="cadastro.html">CRIAR CONTA</a>
+  </nav>
+</header>
+ 
+<main>
+  <div class="card">
+    <h2>ENTRAR</h2>
+    <p class="subtitulo">Acesse sua conta para pedir sua pizza</p>
+ 
+    <form id="formLogin">
+      <div>
+        <label for="email">E-mail ou usuário</label>
+        <input type="text" id="email" name="email" autocomplete="username" placeholder="Seu e-mail ou usuário admin" required>
+      </div>
+ 
+      <div>
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Insira sua senha" autocomplete="current-password" required>
+      </div>
+ 
+      <button type="submit" class="btn-principal" id="btnEntrar">ENTRAR</button>
+      <p class="mensagem" id="mensagem"></p>
+    </form>
+ 
+    <p class="rodape-card">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+  </div>
+</main>
+ 
+<script>
+  const form = document.getElementById('formLogin');
+  const mensagem = document.getElementById('mensagem');
+  const btn = document.getElementById('btnEntrar');
+  const API = 'https://pizzaria-asml.onrender.com';
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<title>Entrar — LosPizzanitos</title>
+<link rel="stylesheet" href="auth.css?v=3">
+<link rel="stylesheet" href="comic.css?v=13">
 <style>
     .opcoes-admin { display: grid; gap: 14px; }
     .opcoes-admin button { width: 100%; min-height: 54px; }
@@ -61,39 +118,7 @@
   const btn = document.getElementById('btnEntrar');
   const API = 'https://pizzaria-asml.onrender.com';
 
-  function mostrarOpcoesAdmin() {
-    const card = document.querySelector('main .card');
-    card.innerHTML = `
-      <h2>ACESSO ADMINISTRATIVO</h2>
-      <p class="subtitulo">Escolha como deseja entrar.</p>
-      <div class="opcoes-admin">
-        <button type="button" class="btn-principal" id="entrarPainel">PAINEL ADMINISTRATIVO</button>
-        <button type="button" class="btn-principal btn-modo-teste" id="entrarModoTeste">MODO TESTE · PIZZAS R$ 0,01</button>
-      </div>
-      <p class="rodape-card">O modo teste é apenas uma simulação visual e não envia pedidos nem cobra pagamentos.</p>
-    `;
-    document.getElementById('entrarPainel').addEventListener('click', () => {
-      sessionStorage.removeItem('modoTesteAdmin');
-      window.location.href = 'admin.html';
-    });
-    document.getElementById('entrarModoTeste').addEventListener('click', () => {
-      sessionStorage.setItem('modoTesteAdmin', '1');
-      localStorage.removeItem('carrinhoPizzaria');
-      sessionStorage.removeItem('carrinhoPizzaria');
-      window.location.href = 'cardapio.html?modoTeste=1';
-    });
-  }
 
-  try {
-    const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
-    if (localStorage.getItem('tokenAdmin') && localStorage.getItem('acessoAdminAtivo') === '1') {
-      mostrarOpcoesAdmin();
-    } else if (usuarioSalvo && usuarioSalvo.email && localStorage.getItem('tokenSessao')) {
-      window.location.href = 'cardapio.html';
-    }
-  } catch (erro) {
-    localStorage.removeItem('usuarioLogado');
-  }
 
   async function respostaJson(resposta) {
     const tipo = resposta.headers.get('content-type') || '';
@@ -143,11 +168,10 @@
           const dadosAdmin = await respostaJson(respostaAdmin);
           if (!respostaAdmin.ok) throw new Error(dadosAdmin.erro || 'Não foi possível liberar o painel administrativo.');
           localStorage.setItem('tokenAdmin', dadosAdmin.token);
-        localStorage.setItem('acessoAdminAtivo', '1');
-          localStorage.setItem('acessoAdminAtivo', '1');
-          mensagem.textContent = 'Acesso administrativo liberado!';
+
+mensagem.textContent = 'Acesso administrativo liberado!';
           mensagem.className = 'mensagem sucesso';
-          mostrarOpcoesAdmin();
+          window.location.href = 'admin.html';
           return;
         }
 
@@ -170,7 +194,7 @@
         localStorage.setItem('tokenAdmin', dadosAdmin.token);
         mensagem.textContent = 'Acesso administrativo liberado!';
         mensagem.className = 'mensagem sucesso';
-        mostrarOpcoesAdmin();
+        window.location.href = 'admin.html';
         return;
       }
 
