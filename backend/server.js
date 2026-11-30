@@ -460,37 +460,65 @@ function distanciaEmKm(origem, destino) {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-async function geocodificarCep(cepInformado) {
+async function geocodificarCep(cepInformado, bairroInformado) {
   const cep = String(cepInformado || '').replace(/\D/g, '');
   if (cep.length !== 8) throw new Error('CEP inválido.');
-  // O ponto médio do setor postal evita enviar rua e número do cliente a terceiros
-  // e também cobre CEPs individuais que não existem no índice geográfico.
+  // Primeiro tenta o setor postal. Se o OpenStreetMap não conhecer o CEP,
+  // usa apenas bairro + município (nunca rua ou número) como referência aproximada.
   const setorCep = `${cep.slice(0, 5)}000`;
-  const emCache = cacheGeocodificacao.get(setorCep);
+  const bairro = textoSeguro(bairroInformado, 100).trim();
+  const chaveCache = `${setorCep}:${normalizarTexto(bairro)}`;
+  const emCache = cacheGeocodificacao.get(chaveCache);
   if (emCache && emCache.expiraEm > Date.now()) return emCache.coordenadas;
 
-  const url = new URL('https://nominatim.openstreetmap.org/search');
-  url.searchParams.set('format', 'jsonv2');
-  url.searchParams.set('countrycodes', 'br');
-  url.searchParams.set('postalcode', `${setorCep.slice(0, 5)}-${setorCep.slice(5)}`);
-  url.searchParams.set('limit', '1');
-  let resposta;
+  const cabecalhos = {
+    'User-Agent': 'LosPizzanitos/1.0 (https://ceks4.github.io/Pizzaria/)',
+    'Accept-Language': 'pt-BR'
+  };
+  const buscar = async (url) => {
+    const resposta = await fetch(url, { headers: cabecalhos, signal: AbortSignal.timeout(7000) });
+    if (!resposta.ok) throw new Error('geocodificacao_indisponivel');
+    return resposta.json();
+  };
+
+  let locais = [];
   try {
-    resposta = await fetch(url, {
-      headers: { 'User-Agent': 'LosPizzanitos/1.0 (https://ceks4.github.io/Pizzaria/)', 'Accept-Language': 'pt-BR' },
-      signal: AbortSignal.timeout(7000)
-    });
+    const urlCep = new URL('https://nominatim.openstreetmap.org/search');
+    urlCep.searchParams.set('format', 'jsonv2');
+    urlCep.searchParams.set('countrycodes', 'br');
+    urlCep.searchParams.set('postalcode', `${setorCep.slice(0, 5)}-${setorCep.slice(5)}`);
+    urlCep.searchParams.set('limit', '1');
+    locais = await buscar(urlCep);
+
+    // Fallback: muitos CEPs brasileiros não estão indexados no Nominatim.
+    if (!locais.length && bairro) {
+      const urlBairro = new URL('https://nominatim.openstreetmap.org/search');
+      urlBairro.searchParams.set('format', 'jsonv2');
+      urlBairro.searchParams.set('country', 'Brasil');
+      urlBairro.searchParams.set('city', 'São Paulo');
+      urlBairro.searchParams.set('state', 'São Paulo');
+      urlBairro.searchParams.set('street', bairro);
+      urlBairro.searchParams.set('limit', '1');
+      locais = await buscar(urlBairro);
+      if (!locais.length) {
+        urlBairro.search = '';
+        urlBairro.searchParams.set('format', 'jsonv2');
+        urlBairro.searchParams.set('countrycodes', 'br');
+        urlBairro.searchParams.set('q', `${bairro}, São Paulo, SP, Brasil`);
+        urlBairro.searchParams.set('limit', '1');
+        locais = await buscar(urlBairro);
+      }
+    }
   } catch (_erro) {
     throw new Error('Não foi possível calcular a distância agora. Tente novamente.');
   }
-  if (!resposta.ok) throw new Error('Não foi possível calcular a distância agora. Tente novamente.');
-  const locais = await resposta.json();
+
   const local = locais[0];
   const coordenadas = { lat: Number(local?.lat), lon: Number(local?.lon) };
   if (!Number.isFinite(coordenadas.lat) || !Number.isFinite(coordenadas.lon)) {
-    throw new Error('Não foi possível localizar esse CEP para calcular a entrega.');
+    throw new Error('Não foi possível localizar esse CEP/bairro. Confira o bairro informado ou tente novamente.');
   }
-  cacheGeocodificacao.set(setorCep, { coordenadas, expiraEm: Date.now() + 24 * 60 * 60_000 });
+  cacheGeocodificacao.set(chaveCache, { coordenadas, expiraEm: Date.now() + 24 * 60 * 60_000 });
   return coordenadas;
 }
 
@@ -503,7 +531,7 @@ async function calcularEntrega(endereco, ignorarHorario = false, freteEspecial =
   if (cep.length !== 8 || cidade !== normalizarTexto(config.cidade) || estado !== String(config.estado).toUpperCase()) {
     throw new Error(`No momento entregamos somente em ${config.cidade}/${config.estado}.`);
   }
-  const destino = await geocodificarCep(cep);
+  const destino = await geocodificarCep(cep, endereco?.bairro);
   const distancia = distanciaEmKm(
     { lat: Number(config.centro_lat), lon: Number(config.centro_lon) },
     destino
