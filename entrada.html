@@ -111,10 +111,18 @@
     </script>
   <script>
     (() => {
+      const atualizarLogo = () => {
+        const anterior = document.documentElement.classList.contains('tema-anterior');
+        document.querySelectorAll('.logo-theme-toggle .marca-logo').forEach(img => {
+          img.src = anterior ? 'favicon-anterior.svg?v=1' : 'favicon.svg?v=2';
+        });
+      };
       const alternarTema = () => {
         const anterior = document.documentElement.classList.toggle('tema-anterior');
         localStorage.setItem('lospizzanitos-tema', anterior ? 'anterior' : 'atual');
+        atualizarLogo();
       };
+      atualizarLogo();
       document.querySelectorAll('.logo-theme-toggle').forEach(botao => {
         botao.addEventListener('click', alternarTema);
       });
