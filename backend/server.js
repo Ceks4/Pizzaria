@@ -169,7 +169,7 @@ function normalizarItens(itens) {
     const precoEspecial = !bebida && item?.preco_especial === true;
     const preco = precoEspecial ? 0.01 : Number((precoGrande * dadosTamanho.fator).toFixed(2));
     const nome = dadosTamanho.rotulo ? `${nomeInformado} — ${dadosTamanho.rotulo}` : nomeInformado;
-    return { id: `${chave.replace(/\s+/g, '-')}${tamanho ? `-${tamanho}` : ''}`, nome, preco, quantidade, tamanho: dadosTamanho.rotulo, preco_especial: precoEspecial };
+    return { id: `${chave.replace(/\s+/g, '-')}${tamanho ? `-${tamanho}` : ''}`, nome, preco, quantidade, tamanho: dadosTamanho.rotulo, preco_especial: precoEspecial, frete_especial: !bebida && item?.frete_especial === true };
   });
 }
 
@@ -494,7 +494,7 @@ async function geocodificarCep(cepInformado) {
   return coordenadas;
 }
 
-async function calcularEntrega(endereco, ignorarHorario = false) {
+async function calcularEntrega(endereco, ignorarHorario = false, freteEspecial = false) {
   const config = await obterConfigEntrega();
   if (!config.ativo) throw new Error('As entregas estão temporariamente pausadas.');
   const cep = String(endereco?.cep || '').replace(/\D/g, '');
@@ -520,7 +520,7 @@ async function calcularEntrega(endereco, ignorarHorario = false) {
   return {
     zona: textoSeguro(zona.nome, 80),
     distancia_km: Number(distancia.toFixed(1)),
-    taxa: Number(zona.taxa),
+    taxa: freteEspecial ? 0.01 : Number(zona.taxa),
     prazo_min: Number(zona.prazo_min),
     prazo_max: Number(zona.prazo_max),
     prazo: `${Number(zona.prazo_min)}–${Number(zona.prazo_max)} min`,
@@ -787,7 +787,8 @@ app.post('/api/pagamento-pix', autenticarUsuario, limitePedido, async (req, res)
   if (!process.env.MP_ACCESS_TOKEN) return res.status(503).json({ erro: 'O Pix ainda não está configurado.' });
   try {
     const itens = normalizarItens(req.body?.itens);
-    const entrega = await calcularEntrega(req.body?.endereco);
+    const freteEspecial = itens.some(item => item.frete_especial);
+    const entrega = await calcularEntrega(req.body?.endereco, false, freteEspecial);
     const total = Number((subtotalDosItens(itens) + entrega.taxa).toFixed(2));
     const payment = new Payment(client);
     const resultado = await payment.create({
@@ -825,7 +826,8 @@ app.post('/api/pedidos', autenticarUsuario, limitePedido, async (req, res) => {
       bairro: textoSeguro(req.body?.endereco?.bairro, 100), cidade: textoSeguro(req.body?.endereco?.cidade, 80), estado: textoSeguro(req.body?.endereco?.estado, 2).toUpperCase()
     };
     if (!endereco.endereco || !endereco.numero || !endereco.bairro) throw new Error('Endereço incompleto.');
-    const entrega = await calcularEntrega(endereco, forma === 'pix');
+    const freteEspecial = itens.some(item => item.frete_especial);
+    const entrega = await calcularEntrega(endereco, forma === 'pix', freteEspecial);
     const subtotal = subtotalDosItens(itens);
     const total = Number((subtotal + entrega.taxa).toFixed(2));
     const pagamentoId = textoSeguro(req.body?.pagamento_id, 80) || null;
