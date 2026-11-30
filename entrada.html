@@ -6,7 +6,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>Los Pizzanitos</title>
     <link rel="stylesheet" href="entrada.css?v=5" />
-    <link rel="stylesheet" href="comic.css?v=17" />
+    <link rel="stylesheet" href="comic.css?v=18" />
     <script>
     (() => {
       const temaSalvo = localStorage.getItem('lospizzanitos-tema');
@@ -112,11 +112,12 @@
     </script>
   <script>
     (() => {
-      const botao = document.querySelector('.logo-theme-toggle');
-      if (!botao) return;
-      botao.addEventListener('click', () => {
+      const alternarTema = () => {
         const anterior = document.documentElement.classList.toggle('tema-anterior');
         localStorage.setItem('lospizzanitos-tema', anterior ? 'anterior' : 'atual');
+      };
+      document.querySelectorAll('.logo-theme-toggle').forEach(botao => {
+        botao.addEventListener('click', alternarTema);
       });
     })();
   </script>
