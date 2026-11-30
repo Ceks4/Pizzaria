@@ -63,18 +63,10 @@
     try { endereco = JSON.parse(localStorage.getItem('enderecoEntrega') || '{}'); } catch (_erro) {}
     try { entrega = JSON.parse(localStorage.getItem('entregaCalculada') || '{}'); } catch (_erro) {}
     if (!token) window.location.href = 'login.html';
-    const temValorTeste = carrinho.some(item => item.teste_valor === true);
+    
     const total = Number((carrinho.reduce((soma, item) => soma + Number(item.preco) * Number(item.quantidade), 0) + Number(entrega.taxa || 0)).toFixed(2));
     document.getElementById('valorTotal').textContent = formatarPreco(total);
     const areaInicial = document.getElementById('areaInicial'), areaQrCode = document.getElementById('areaQrCode'), areaDinheiro = document.getElementById('areaDinheiro'), areaCartao = document.getElementById('areaCartao'), mensagem = document.getElementById('mensagem'), statusPix = document.getElementById('statusPix');
-    if (temValorTeste) {
-      document.getElementById('btnCartaoEntrega').hidden = true;
-      document.getElementById('btnDinheiro').hidden = true;
-      const avisoTeste = document.createElement('p');
-      avisoTeste.className = 'nota-entrega';
-      avisoTeste.textContent = 'Valor de demonstração: o Pix será gerado e cobrado de verdade. O pedido ficará identificado como teste.';
-      areaInicial.appendChild(avisoTeste);
-    }
     let chaveIdempotencia = sessionStorage.getItem('chavePedidoAtual'); if (!chaveIdempotencia) { chaveIdempotencia = crypto.randomUUID(); sessionStorage.setItem('chavePedidoAtual', chaveIdempotencia); }
 
     async function lerResposta(resposta) { const tipo = resposta.headers.get('content-type') || ''; if (!tipo.includes('application/json')) throw new Error('O servidor não respondeu corretamente. Tente novamente.'); return resposta.json(); }
