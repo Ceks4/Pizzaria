@@ -664,7 +664,7 @@ app.get('/api/entrega/config', async (_req, res) => {
 });
 
 app.post('/api/entrega/calcular', autenticarUsuario, limitePedido, async (req, res) => {
-  try { return res.json(await calcularEntrega(req.body?.endereco)); }
+  try { return res.json(await calcularEntrega(req.body?.endereco, true)); }
   catch (erro) { return res.status(400).json({ erro: erro.message }); }
 });
  
