@@ -1683,22 +1683,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 
 
 /* Alternância de paleta — versão roxa e verde */
-.alternar-tema {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  margin-left: 10px;
-  padding: 8px 12px;
-  color: #fff;
-  background: #1769aa;
-  border: 2px solid currentColor;
-  border-radius: 8px;
-  font: 800 .78rem/1.2 "Trebuchet MS", Arial, sans-serif;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.alternar-tema:hover { filter: brightness(1.12); transform: translateY(-1px); }
 html.tema-anterior {
   --ink: #171027;
   --paper: #f7f3df;
@@ -1787,3 +1771,31 @@ html.tema-anterior .menu-page .menu-links.menu-aberto a:hover { background: #9be
 @media (max-width: 900px) {
   .alternar-tema { min-height: 38px; margin: 0; padding: 7px 9px; font-size: .68rem; }
 }
+
+
+/* O próprio ícone da marca alterna entre as paletas */
+.logo-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.logo-theme-toggle:hover,
+.logo-theme-toggle:focus-visible {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: scale(1.06);
+}
+.logo-theme-toggle .marca-logo { display: block; pointer-events: none; }
+.logo-theme-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; border-radius: 12px; }
+html.tema-anterior .logo-theme-toggle:focus-visible { outline-color: #9be564; }
