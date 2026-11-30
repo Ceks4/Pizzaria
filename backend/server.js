@@ -166,10 +166,10 @@ function normalizarItens(itens) {
       if (!tamanho) throw new Error(`Escolha um tamanho válido para ${nomeInformado}.`);
     }
     const dadosTamanho = tamanho ? TAMANHOS[tamanho] : { fator: 1, rotulo: null };
-    const testeValor = !bebida && item?.teste_valor === true;
-    const preco = testeValor ? 0.01 : Number((precoGrande * dadosTamanho.fator).toFixed(2));
+    const precoEspecial = !bebida && item?.preco_especial === true;
+    const preco = precoEspecial ? 0.01 : Number((precoGrande * dadosTamanho.fator).toFixed(2));
     const nome = dadosTamanho.rotulo ? `${nomeInformado} — ${dadosTamanho.rotulo}` : nomeInformado;
-    return { id: `${chave.replace(/\s+/g, '-')}${tamanho ? `-${tamanho}` : ''}`, nome, preco, quantidade, tamanho: dadosTamanho.rotulo, teste_valor: testeValor };
+    return { id: `${chave.replace(/\s+/g, '-')}${tamanho ? `-${tamanho}` : ''}`, nome, preco, quantidade, tamanho: dadosTamanho.rotulo, preco_especial: precoEspecial };
   });
 }
 
@@ -819,7 +819,6 @@ app.post('/api/pedidos', autenticarUsuario, limitePedido, async (req, res) => {
   if (!['pix', 'cartao_entrega', 'dinheiro'].includes(forma)) return res.status(400).json({ erro: 'Forma de pagamento inválida.' });
   try {
     const itens = normalizarItens(req.body?.itens);
-    if (itens.some(item => item.teste_valor) && forma !== 'pix') throw new Error('O valor de teste está disponível somente para pagamento Pix.');
     const endereco = {
       cep: textoSeguro(req.body?.endereco?.cep, 9), endereco: textoSeguro(req.body?.endereco?.endereco, 140),
       numero: textoSeguro(req.body?.endereco?.numero, 20), complemento: textoSeguro(req.body?.endereco?.complemento, 80),
@@ -829,7 +828,6 @@ app.post('/api/pedidos', autenticarUsuario, limitePedido, async (req, res) => {
     const entrega = await calcularEntrega(endereco, forma === 'pix');
     const subtotal = subtotalDosItens(itens);
     const total = Number((subtotal + entrega.taxa).toFixed(2));
-    const teste = itens.some(item => item.teste_valor);
     const pagamentoId = textoSeguro(req.body?.pagamento_id, 80) || null;
     let pago = false;
     if (forma === 'pix') {
@@ -847,9 +845,9 @@ app.post('/api/pedidos', autenticarUsuario, limitePedido, async (req, res) => {
     const chave = textoSeguro(req.headers['idempotency-key'] || req.body?.chave_idempotencia, 80);
     if (!/^[a-f0-9-]{36}$/i.test(chave)) throw new Error('Não foi possível validar o envio do pedido. Atualize a página.');
     const resultado = await pool.query(
-      `INSERT INTO pedidos (cliente_id, cliente_nome, cliente_email, itens, endereco, subtotal, taxa_entrega, total, pagamento_id, forma_pagamento, troco_para, pago, tipo_cartao, prazo_estimado, chave_idempotencia, teste)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) RETURNING id`,
-      [req.usuario.id, req.usuario.nome, req.usuario.email, JSON.stringify(itens), JSON.stringify(endereco), subtotal, entrega.taxa, total, pagamentoId, forma, troco, pago, tipoCartao, entrega.prazo, chave, teste]
+      `INSERT INTO pedidos (cliente_id, cliente_nome, cliente_email, itens, endereco, subtotal, taxa_entrega, total, pagamento_id, forma_pagamento, troco_para, pago, tipo_cartao, prazo_estimado, chave_idempotencia)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+      [req.usuario.id, req.usuario.nome, req.usuario.email, JSON.stringify(itens), JSON.stringify(endereco), subtotal, entrega.taxa, total, pagamentoId, forma, troco, pago, tipoCartao, entrega.prazo, chave]
     );
     return res.status(201).json({ sucesso: true, pedidoId: resultado.rows[0].id, total, entrega });
   } catch (erro) {
