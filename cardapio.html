@@ -9,12 +9,8 @@
 <link rel="stylesheet" href="comic.css?v=17">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-  .aviso-modo-teste { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; color: #171027; background: #9be564; border-bottom: 3px solid #171027; text-align: center; }
-  .aviso-modo-teste strong { font-weight: 900; }
-  .aviso-modo-teste button { padding: 8px 12px; border: 2px solid #171027; border-radius: 8px; color: #fffef5; background: #25164f; font-weight: 800; cursor: pointer; }
-  .modo-teste-admin .destaque::after { content: 'MODO TESTE'; display: block; margin-top: 10px; color: #9be564; font-weight: 900; }
-  .modo-teste-admin #finalizarCompra { opacity: .6; cursor: not-allowed; }
-  @media(max-width:600px) { .aviso-modo-teste { flex-direction: column; gap: 7px; } }
+  .opcao-valor-teste { display:flex; align-items:center; gap:9px; margin-top:9px; padding:9px 10px; border:2px dashed #6739d6; border-radius:9px; background:#f2edff; color:#28164f; font-size:.78rem; font-weight:800; cursor:pointer; }
+  .opcao-valor-teste input { width:18px; height:18px; accent-color:#6739d6; flex:0 0 auto; }
  </style>
 </head>
 <body class="menu-page">
@@ -453,27 +449,6 @@
   const URL_BACKEND = window.location.hostname === 'localhost'
     ? 'http://localhost:3000'
     : 'https://pizzaria-asml.onrender.com';
-  const modoTesteAdmin = new URLSearchParams(window.location.search).get('modoTeste') === '1'
-    && sessionStorage.getItem('modoTesteAdmin') === '1'
-    && Boolean(localStorage.getItem('tokenAdmin'));
-  if (new URLSearchParams(window.location.search).has('modoTeste') && !modoTesteAdmin) {
-    window.location.replace('login.html');
-  }
-  if (modoTesteAdmin) {
-    document.body.classList.add('modo-teste-admin');
-    const aviso = document.createElement('div');
-    aviso.className = 'aviso-modo-teste';
-    aviso.innerHTML = '<strong>MODO TESTE ATIVO</strong><span>Todas as pizzas custam R$ 0,01 nesta simulação. Nenhum pedido ou pagamento será enviado.</span><button type="button" id="sairModoTeste">Voltar às opções do administrador</button>';
-    document.querySelector('header.topo').after(aviso);
-    document.getElementById('sairModoTeste').addEventListener('click', () => {
-      sessionStorage.removeItem('modoTesteAdmin');
-      localStorage.removeItem('carrinhoPizzaria');
-      sessionStorage.removeItem('carrinhoPizzaria');
-      window.location.href = 'login.html';
-    });
-    document.getElementById('perfilVisitante').hidden = true;
-    document.getElementById('perfil').hidden = true;
-  }
   fetch(`${URL_BACKEND}/api/entrega/config`).then(r => r.json()).then(config => {
     const status = document.getElementById('statusLoja');
     status.textContent = config.aberto ? `ABERTO AGORA · ATÉ ${config.fechamento}` : `FECHADO · PEDIDOS DAS ${config.abertura} ÀS ${config.fechamento}`;
@@ -698,7 +673,7 @@
     const precoTexto = precoElemento.textContent;
     const precoOriginal = Number(precoTexto.replace('R$', '').replace('.', '').replace(',', '.').trim());
     const ehPizza = !item.closest('#bebidas');
-    const preco = modoTesteAdmin && ehPizza ? 0.01 : precoOriginal;
+    const preco = precoOriginal;
     let seletorTamanho = null;
 
     if (ehPizza) {
@@ -711,22 +686,38 @@
       seletorTamanho.setAttribute('aria-label', `Tamanho da pizza ${nome}`);
       seletorTamanho.innerHTML = `
         <option value="" selected disabled>Selecionar tamanho</option>
-        <option value="broto" data-fator="${modoTesteAdmin ? '1' : '0.5'}" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(modoTesteAdmin ? 0.01 : preco * 0.5)}</option>
-        <option value="media" data-fator="${modoTesteAdmin ? '1' : '0.75'}" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(modoTesteAdmin ? 0.01 : preco * 0.75)}</option>
+        <option value="broto" data-fator="0.5" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(preco * 0.5)}</option>
+        <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
         <option value="grande" data-fator="1" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — ${formatarPreco(preco)}</option>
       `;
       const dicaPreco = document.createElement('small');
       dicaPreco.className = 'dica-tamanho';
       dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco);
+      const testeWrap = document.createElement('label');
+      testeWrap.className = 'opcao-valor-teste';
+      const testeCheckbox = document.createElement('input');
+      testeCheckbox.type = 'checkbox';
+      testeCheckbox.className = 'checkbox-valor-teste';
+      const testeTexto = document.createElement('span');
+      testeTexto.textContent = 'Teste de pagamento via Pix — R$ 0,01';
+      testeWrap.append(testeCheckbox, testeTexto);
+      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, testeWrap);
+      testeCheckbox.addEventListener('change', () => {
+        const opcao = seletorTamanho.selectedOptions[0];
+        if (opcao && opcao.value) {
+          const valorAtual = testeCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
+          precoElemento.textContent = formatarPreco(valorAtual);
+          dicaPreco.textContent = testeCheckbox.checked ? 'Valor de demonstração para pagamento Pix' : opcao.dataset.rotulo;
+        }
+      });
       const destinoTamanho = item.querySelector('.item-conteudo') || item;
       destinoTamanho.appendChild(campoTamanho);
 
       seletorTamanho.addEventListener('change', () => {
         const opcao = seletorTamanho.selectedOptions[0];
-        const precoSelecionado = modoTesteAdmin ? 0.01 : preco * Number(opcao.dataset.fator || 1);
+        const precoSelecionado = testeCheckbox.checked ? 0.01 : preco * Number(opcao.dataset.fator || 1);
         precoElemento.textContent = formatarPreco(precoSelecionado);
-        dicaPreco.textContent = opcao.dataset.rotulo;
+        dicaPreco.textContent = testeCheckbox.checked ? 'Valor de demonstração para pagamento Pix' : opcao.dataset.rotulo;
         botao.disabled = false;
         botao.textContent = 'Adicionar ao carrinho';
       });
@@ -741,14 +732,14 @@
       const opcaoTamanho = seletorTamanho?.selectedOptions[0] || null;
       if (ehPizza && !seletorTamanho.value) return;
       const fator = ehPizza ? Number(opcaoTamanho.dataset.fator) : 1;
-      const precoFinal = modoTesteAdmin && ehPizza ? 0.01 : Number((preco * fator).toFixed(2));
+      const precoFinal = testeValorSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
       const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}` : `produto-${indice}`;
       const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
       if (produto) {
         produto.quantidade += 1;
       } else {
-        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho });
+        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho, teste_valor: testeValorSelecionado });
       }
       salvarCarrinho();
       atualizarCarrinho();
@@ -782,124 +773,6 @@
       alert('Modo teste: o carrinho e os valores são apenas uma simulação. Nenhum pedido será enviado.');
       return;
     }
-    if (carrinho.length > 0) {
-      salvarCarrinho();
-      window.location.href = 'finalizar.html';
-    }
-  });
-  atualizarCarrinho();
-
-  // Ao chegar por um link com #pizza-..., posiciona a pizza no centro da tela
-  // e destaca o card para o cliente identificar o sabor escolhido.
-  function destacarPizzaSelecionada() {
-    const idPizza = decodeURIComponent(window.location.hash.slice(1));
-    if (!idPizza) return;
-
-    const pizzaSelecionada = document.getElementById(idPizza);
-    if (!pizzaSelecionada || !pizzaSelecionada.classList.contains('item')) return;
-
-    document.querySelectorAll('.item.destaque-selecionado').forEach(pizza => {
-      pizza.classList.remove('destaque-selecionado');
-    });
-
-    pizzaSelecionada.classList.add('destaque-selecionado');
-    requestAnimationFrame(() => {
-      pizzaSelecionada.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  }
-
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      window.setTimeout(destacarPizzaSelecionada, 150);
-    }
-  });
-  window.addEventListener('hashchange', destacarPizzaSelecionada);
-</script>
-
-</body>
-</html>
-, '').replace('.', '').replace(',', '.').trim());
-    const preco = modoTesteAdmin && !item.closest('#bebidas') ? 0.01 : precoOriginal;
-    const ehPizza = !item.closest('#bebidas');
-    let seletorTamanho = null;
-
-    if (ehPizza) {
-      const campoTamanho = document.createElement('div');
-      campoTamanho.className = 'campo-tamanho';
-      const labelTamanho = document.createElement('label');
-      labelTamanho.textContent = 'Escolha o tamanho';
-      seletorTamanho = document.createElement('select');
-      seletorTamanho.className = 'seletor-tamanho';
-      seletorTamanho.setAttribute('aria-label', `Tamanho da pizza ${nome}`);
-      seletorTamanho.innerHTML = `
-        <option value="" selected disabled>Selecionar tamanho</option>
-        <option value="broto" data-fator="0.5" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(preco * 0.5)}</option>
-        <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
-        <option value="grande" data-fator="1" data-rotulo="Grande · 8 fatias">Grande · 8 fatias — ${formatarPreco(preco)}</option>
-      `;
-      const dicaPreco = document.createElement('small');
-      dicaPreco.className = 'dica-tamanho';
-      dicaPreco.textContent = `Grande: ${formatarPreco(preco)}`;
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco);
-      const destinoTamanho = item.querySelector('.item-conteudo') || item;
-      destinoTamanho.appendChild(campoTamanho);
-
-      seletorTamanho.addEventListener('change', () => {
-        const opcao = seletorTamanho.selectedOptions[0];
-        const precoSelecionado = preco * Number(opcao.dataset.fator || 1);
-        precoElemento.textContent = formatarPreco(precoSelecionado);
-        dicaPreco.textContent = opcao.dataset.rotulo;
-        botao.disabled = false;
-        botao.textContent = 'Adicionar ao carrinho';
-      });
-    }
-
-    const botao = document.createElement('button');
-    botao.type = 'button';
-    botao.className = 'botao-comprar';
-    botao.textContent = ehPizza ? 'Escolha o tamanho' : 'Adicionar ao carrinho';
-    botao.disabled = ehPizza;
-    botao.addEventListener('click', () => {
-      const opcaoTamanho = seletorTamanho?.selectedOptions[0] || null;
-      if (ehPizza && !seletorTamanho.value) return;
-      const fator = ehPizza ? Number(opcaoTamanho.dataset.fator) : 1;
-      const precoFinal = Number((preco * fator).toFixed(2));
-      const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
-      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}` : `produto-${indice}`;
-      const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
-      if (produto) {
-        produto.quantidade += 1;
-      } else {
-        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho });
-      }
-      salvarCarrinho();
-      atualizarCarrinho();
-    });
-    const destinoBotao = item.querySelector('.item-conteudo') || item;
-    destinoBotao.appendChild(botao);
-  });
-
-  itensCarrinho.addEventListener('click', evento => {
-    const botaoRemover = evento.target.closest('[data-remover]');
-    if (!botaoRemover) return;
-    carrinho = carrinho.filter(item => String(item.id) !== botaoRemover.dataset.remover);
-    salvarCarrinho();
-    atualizarCarrinho();
-  });
-
-  function alternarCarrinho(aberto) {
-    painelCarrinho.hidden = !aberto;
-    overlayCarrinho.hidden = !aberto;
-    document.getElementById('btnCarrinho').setAttribute('aria-expanded', aberto);
-  }
-
-  document.getElementById('btnCarrinho').addEventListener('click', () => {
-    alternarCarrinho(painelCarrinho.hidden);
-  });
-  document.getElementById('btnCarrinhoFlutuante').addEventListener('click', () => alternarCarrinho(true));
-  document.getElementById('fecharCarrinho').addEventListener('click', () => alternarCarrinho(false));
-  overlayCarrinho.addEventListener('click', () => alternarCarrinho(false));
-  finalizarCompra.addEventListener('click', () => {
     if (carrinho.length > 0) {
       salvarCarrinho();
       window.location.href = 'finalizar.html';
