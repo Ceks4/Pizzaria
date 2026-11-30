@@ -1775,7 +1775,12 @@ html.tema-anterior .menu-page .menu-links.menu-aberto a:hover { background: #9be
 
 /* O próprio ícone da marca alterna entre as paletas */
 .logo-theme-toggle {
+  position: relative;
+  z-index: 35;
   display: inline-grid;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
   place-items: center;
   flex: 0 0 auto;
   width: auto;
