@@ -64,7 +64,9 @@
     try { entrega = JSON.parse(localStorage.getItem('entregaCalculada') || '{}'); } catch (_erro) {}
     if (!token) window.location.href = 'login.html';
     
-    const total = Number((carrinho.reduce((soma, item) => soma + Number(item.preco) * Number(item.quantidade), 0) + Number(entrega.taxa || 0)).toFixed(2));
+    const freteEspecial = carrinho.some(item => item.frete_especial === true);
+    const taxaEntrega = freteEspecial ? 0.01 : Number(entrega.taxa || 0);
+    const total = Number((carrinho.reduce((soma, item) => soma + Number(item.preco) * Number(item.quantidade), 0) + taxaEntrega).toFixed(2));
     document.getElementById('valorTotal').textContent = formatarPreco(total);
     const areaInicial = document.getElementById('areaInicial'), areaQrCode = document.getElementById('areaQrCode'), areaDinheiro = document.getElementById('areaDinheiro'), areaCartao = document.getElementById('areaCartao'), mensagem = document.getElementById('mensagem'), statusPix = document.getElementById('statusPix');
     let chaveIdempotencia = sessionStorage.getItem('chavePedidoAtual'); if (!chaveIdempotencia) { chaveIdempotencia = crypto.randomUUID(); sessionStorage.setItem('chavePedidoAtual', chaveIdempotencia); }
