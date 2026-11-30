@@ -696,8 +696,9 @@
     const nome = item.querySelector('h4').textContent.trim();
     const precoElemento = item.querySelector('.preco');
     const precoTexto = precoElemento.textContent;
-    const precoOriginal = Number(precoTexto.replace('R
+    const precoOriginal = Number(precoTexto.replace('R$', '').replace('.', '').replace(',', '.').trim());
     const ehPizza = !item.closest('#bebidas');
+    const preco = modoTesteAdmin && ehPizza ? 0.01 : precoOriginal;
     let seletorTamanho = null;
 
     if (ehPizza) {
