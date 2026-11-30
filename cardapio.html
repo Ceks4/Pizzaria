@@ -682,12 +682,12 @@
       const campoTamanho = document.createElement('div');
       campoTamanho.className = 'campo-tamanho';
       const labelTamanho = document.createElement('label');
-      labelTamanho.textContent = 'Escolha o tamanho';
+      labelTamanho.textContent = 'Escolha o tamanho ou promoção';
       seletorTamanho = document.createElement('select');
       seletorTamanho.className = 'seletor-tamanho';
       seletorTamanho.setAttribute('aria-label', `Tamanho da pizza ${nome}`);
       seletorTamanho.innerHTML = `
-        <option value="" selected disabled>Selecionar tamanho</option>
+        <option value="" selected disabled>Selecionar tamanho ou promoção</option>
         <optgroup label="Tamanho tradicional">
           <option value="broto" data-fator="0.5" data-rotulo="Broto · 4 fatias">Broto · 4 fatias — ${formatarPreco(preco * 0.5)}</option>
           <option value="media" data-fator="0.75" data-rotulo="Média · 6 fatias">Média · 6 fatias — ${formatarPreco(preco * 0.75)}</option>
