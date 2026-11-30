@@ -676,6 +676,7 @@
     const preco = precoOriginal;
     let seletorTamanho = null;
     let precoEspecialCheckbox = null;
+    let freteEspecialCheckbox = null;
 
     if (ehPizza) {
       const campoTamanho = document.createElement('div');
@@ -702,7 +703,15 @@
       const precoEspecialTexto = document.createElement('span');
       precoEspecialTexto.textContent = 'Preço especial — R$ 0,01';
       precoEspecialWrap.append(precoEspecialCheckbox, precoEspecialTexto);
-      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, precoEspecialWrap);
+      const freteEspecialWrap = document.createElement('label');
+      freteEspecialWrap.className = 'opcao-preco-especial';
+      freteEspecialCheckbox = document.createElement('input');
+      freteEspecialCheckbox.type = 'checkbox';
+      freteEspecialCheckbox.className = 'checkbox-preco-especial';
+      const freteEspecialTexto = document.createElement('span');
+      freteEspecialTexto.textContent = 'Frete também por R$ 0,01';
+      freteEspecialWrap.append(freteEspecialCheckbox, freteEspecialTexto);
+      campoTamanho.append(labelTamanho, seletorTamanho, dicaPreco, precoEspecialWrap, freteEspecialWrap);
       precoEspecialCheckbox.addEventListener('change', () => {
         const opcao = seletorTamanho.selectedOptions[0];
         if (opcao && opcao.value) {
@@ -736,12 +745,13 @@
       const precoEspecialSelecionado = ehPizza && precoEspecialCheckbox?.checked === true;
       const precoFinal = precoEspecialSelecionado ? 0.01 : Number((preco * fator).toFixed(2));
       const tamanho = ehPizza ? opcaoTamanho.dataset.rotulo : null;
-      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${precoEspecialSelecionado ? 'especial' : 'normal'}` : `produto-${indice}`;
+      const freteEspecialSelecionado = ehPizza && freteEspecialCheckbox?.checked === true;
+      const idProduto = ehPizza ? `${indice}-${seletorTamanho.value}-${precoEspecialSelecionado ? 'especial' : 'normal'}-${freteEspecialSelecionado ? 'frete01' : 'freteNormal'}` : `produto-${indice}`;
       const produto = carrinho.find(produtoAtual => String(produtoAtual.id) === idProduto);
       if (produto) {
         produto.quantidade += 1;
       } else {
-        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho, preco_especial: precoEspecialSelecionado });
+        carrinho.push({ id: idProduto, nome: tamanho ? `${nome} — ${tamanho}` : nome, preco: precoFinal, quantidade: 1, tamanho, preco_especial: precoEspecialSelecionado, frete_especial: freteEspecialSelecionado });
       }
       salvarCarrinho();
       atualizarCarrinho();
